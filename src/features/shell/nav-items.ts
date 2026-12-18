@@ -4,8 +4,8 @@ import {
 } from 'lucide-react';
 import type { FeatureKey } from '@/lib/types';
 
-/** Menu entries whose module is not built yet, with the feature that unlocks each. */
-export const UPCOMING = {
+/** Menu entries that are sold as a feature, with the feature that unlocks each. */
+export const SECTIONS = {
   clients: 'CLIENTS',
   cases: 'CASES',
   hearings: 'HEARINGS',
@@ -17,10 +17,13 @@ export const UPCOMING = {
   reports: 'REPORTS',
   ai: 'AI_REQUESTS',
 } as const satisfies Record<string, FeatureKey>;
-export type UpcomingModule = keyof typeof UPCOMING;
+export type Section = keyof typeof SECTIONS;
+
+/** Sections that are not built yet. */
+export const UPCOMING: readonly Section[] = ['documents', 'tasks', 'calendar', 'communication', 'fees', 'reports', 'ai'];
 
 type ItemKey =
-  | UpcomingModule
+  | Section
   | 'dashboard' | 'team' | 'settings' | 'subscription'
   | 'adminOverview' | 'adminFirms' | 'adminPlans' | 'adminFeatures' | 'adminAudit';
 
@@ -37,25 +40,25 @@ interface NavGroup {
   items: NavItem[];
 }
 
-const upcoming = (key: UpcomingModule, icon: LucideIcon): NavItem => ({ key, icon, href: `/${key}`, feature: UPCOMING[key] });
+const section = (key: Section, icon: LucideIcon): NavItem => ({ key, icon, href: `/${key}`, feature: SECTIONS[key] });
 
 const APP_NAV: NavGroup[] = [
   { items: [{ key: 'dashboard', href: '/dashboard', icon: LayoutDashboard }] },
   {
     group: 'casesGroup',
-    items: [upcoming('clients', Users), upcoming('cases', Scale), upcoming('hearings', Gavel), upcoming('documents', FolderOpen)],
+    items: [section('clients', Users), section('cases', Scale), section('hearings', Gavel), section('documents', FolderOpen)],
   },
   {
     group: 'dailyGroup',
-    items: [upcoming('tasks', ListChecks), upcoming('calendar', CalendarDays), upcoming('communication', MessagesSquare)],
+    items: [section('tasks', ListChecks), section('calendar', CalendarDays), section('communication', MessagesSquare)],
   },
   {
     group: 'firmGroup',
     items: [
-      upcoming('fees', Wallet),
+      section('fees', Wallet),
       { key: 'team', href: '/team', icon: UserCog },
-      upcoming('reports', ChartColumn),
-      upcoming('ai', Sparkles),
+      section('reports', ChartColumn),
+      section('ai', Sparkles),
     ],
   },
   {

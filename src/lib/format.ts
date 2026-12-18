@@ -19,3 +19,17 @@ export const dhakaDay = (date: Date): string =>
 /** A page number from the address bar, made safe. */
 export const pageNumber = (value: string | undefined): number =>
   Math.min(Math.max(Math.trunc(Number(value)) || 1, 1), 10_000);
+
+/** A moment inside a plain "YYYY-MM-DD" day in Dhaka, so it can be formatted. */
+export const dayToDate = (day: string): Date => new Date(`${day}T12:00:00+06:00`);
+
+/** Moves a "YYYY-MM-DD" day forward, or back with a negative number. */
+export const shiftDay = (day: string, days: number): string =>
+  new Date(Date.parse(`${day}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+
+export const isDay = (value: string | undefined): value is string =>
+  /^(19[5-9]\d|20\d\d)-\d\d-\d\d$/.test(value ?? '') && !Number.isNaN(Date.parse(value ?? ''));
+
+/** Shows digits the way the reader's language writes them. For text such as a case number. */
+export const localDigits = (value: string, locale: string): string =>
+  locale === 'bn' ? value.replace(/\d/g, (digit) => String.fromCharCode(0x09e6 + Number(digit))) : value;

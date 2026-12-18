@@ -1,4 +1,4 @@
-/** A failed API call. `fields` holds names such as "phone" that need correcting. */
+/** A failed API call. `fields` holds paths such as "phone" or "next.date" that need correcting. */
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -16,6 +16,6 @@ interface ErrorBody {
 
 export async function toApiError(res: Response): Promise<ApiError> {
   const body = (await res.json().catch(() => ({}))) as ErrorBody;
-  const fields = body.error?.details?.map((detail) => detail.path.split('.')[1] ?? '') ?? [];
+  const fields = body.error?.details?.map((detail) => detail.path.split('.').slice(1).join('.')) ?? [];
   return new ApiError(res.status, body.error?.code ?? 'UNKNOWN', fields);
 }

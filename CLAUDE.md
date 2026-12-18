@@ -37,4 +37,10 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 | `src/lib` | API access, types, helpers |
 | `src/i18n`, `messages` | Language setup and text |
 
-A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shell/nav-items.ts`. To build one, create `src/app/(app)/<name>/page.tsx` and remove it from that list.
+A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shell/nav-items.ts`. To build one, create `src/app/(app)/<name>/page.tsx`, remove it from that list, and start the page with `lockedSection('<name>')`.
+
+## Shared parts for court work
+
+- `useCaseText()` (or `getCaseText()` in an async page) builds the title, number and court of a case. Do not join them by hand: the order of names depends on the client's role.
+- A hearing date is a plain `YYYY-MM-DD`. Use `dayToDate`, `shiftDay` and `dhakaDay` from `src/lib/format.ts`, never `new Date(day)` alone.
+- `src/lib/suggestions.ts` holds case types, courts and purposes offered while typing. `src/lib/districts.ts` must match the API's list.

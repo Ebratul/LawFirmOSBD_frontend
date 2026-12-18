@@ -1,6 +1,11 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import { formatPhone } from '@/lib/format';
+import Link from 'next/link';
+import { linkClass } from '@/features/auth/auth-heading';
+import { dayToDate, formatPhone, isDay } from '@/lib/format';
 import { ROLES, type Activity, type Role } from '@/lib/types';
+
+/** Where the thing that changed can be seen. */
+const PAGES: Partial<Record<string, string>> = { client: '/clients', case: '/cases' };
 
 const isRole = (value: string | undefined): value is Role => ROLES.includes(value as Role);
 
@@ -11,6 +16,7 @@ export function ActivityList({ items }: { items: Activity[] }) {
 
   function describe({ action, metadata }: Activity): string {
     const role = (value: string | undefined) => (isRole(value) ? tr(value) : '');
+    const day = (value = '') => (isDay(value) ? format.dateTime(dayToDate(value), { day: 'numeric', month: 'long' }) : '');
     const { name = '', from, to, phone = '' } = metadata;
     switch (action) {
       case 'firm.created':
@@ -29,6 +35,30 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('invitation_sent', { phone: formatPhone(phone), role: role(metadata.role) });
       case 'invitation.revoked':
         return t('invitation_revoked');
+      case 'client.created':
+        return t('client_created');
+      case 'client.updated':
+        return t('client_updated');
+      case 'client.archived':
+        return t('client_archived');
+      case 'client.restored':
+        return t('client_restored');
+      case 'case.created':
+        return t('case_created');
+      case 'case.updated':
+        return t('case_updated');
+      case 'case.closed':
+        return t('case_closed');
+      case 'case.reopened':
+        return t('case_reopened');
+      case 'hearing.scheduled':
+        return t('hearing_scheduled', { date: day(metadata.date) });
+      case 'hearing.rescheduled':
+        return t('hearing_rescheduled', { from: day(from), to: day(to) });
+      case 'hearing.recorded':
+        return t('hearing_recorded', { date: day(metadata.date) });
+      case 'hearing.corrected':
+        return t('hearing_corrected', { date: day(metadata.date) });
     }
   }
 
@@ -37,7 +67,12 @@ export function ActivityList({ items }: { items: Activity[] }) {
       {items.map((item) => (
         <li key={item.id} className="py-3 first:pt-0 last:pb-0">
           <p className="break-words">
-            <span className="font-semibold">{item.actor.name}</span> {describe(item)}
+            <span className="font-semibold">{item.actor.name}</span> {describe(item)}{' '}
+            {PAGES[item.entityType] && (
+              <Link href={`${PAGES[item.entityType]}/${item.entityId}`} className={linkClass}>
+                {t('open')}
+              </Link>
+            )}
           </p>
           <time dateTime={item.createdAt} className="text-sm text-muted">
             {format.dateTime(new Date(item.createdAt), { dateStyle: 'medium', timeStyle: 'short' })}

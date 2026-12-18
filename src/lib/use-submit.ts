@@ -10,7 +10,7 @@ export function useSubmit() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError>();
 
-  async function submit(task: () => Promise<void>): Promise<boolean> {
+  async function submit(task: () => Promise<unknown>): Promise<boolean> {
     setPending(true);
     setError(undefined);
     let succeeded = true;
@@ -29,6 +29,7 @@ export function useSubmit() {
     submit,
     pending,
     message: key && (t.has(key) ? t(key) : t('UNKNOWN')),
-    invalid: (field: string): boolean => error?.fields.includes(field) ?? false,
+    invalid: (field: string): boolean => 
+      error?.fields.some((path) => path === field || path.startsWith(`${field}.`)) ?? false,
   };
 }

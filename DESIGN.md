@@ -74,7 +74,7 @@ Hind Siliguri for Bangla and English, weights 400, 500 and 600. Nothing smaller 
 | Card | White, 1 px `line`, 16 px radius, 24 px padding | Border turns `green` if it is a link | | |
 | Menu item | Icon and label, 44 px high | `green-tint` | Gold ring | |
 | Active menu item | `green`, white text | | Gold ring | |
-| Status pill | Tint background, matching text, 16 px icon | | | |
+| Status pill | Tint background, matching text, 16 px icon. `neutral` (canvas, muted text) is for finished things, such as a closed case | | | |
 
 Icons: Lucide only, outline, 20 px, 2 px stroke. One icon has one meaning across the app. An icon-only button needs an accessible name.
 

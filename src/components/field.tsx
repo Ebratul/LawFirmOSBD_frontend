@@ -78,3 +78,27 @@ export function SelectField({ label, hint, error, children, ...props }: Shared &
     </Wrapper>
   );
 }
+
+export function TextArea({ label, hint, error, rows = 4, ...props }: Shared & ComponentProps<'textarea'>) {
+  const id = useId();
+  return (
+    <Wrapper id={id} label={label} hint={hint} error={error}>
+      <textarea {...props} rows={rows} {...describe(id, { label, hint, error })} className={`${CONTROL} h-auto py-2.5`} />
+    </Wrapper>
+  );
+}
+
+/** A text field that offers common answers. The reader can still type anything. */
+export function SuggestField({ options, ...props }: ComponentProps<typeof Field> & { options: readonly string[] }) {
+  const id = useId();
+  return (
+    <div>
+      <Field {...props} list={id} autoComplete="off" />
+      <datalist id={id}>
+        {options.map((option) => (
+          <option key={option} value={option} />
+        ))}
+      </datalist>
+    </div>
+  );
+}

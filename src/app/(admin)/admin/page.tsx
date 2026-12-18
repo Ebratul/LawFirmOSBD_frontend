@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Card, PageHeader } from '@/components/card';
+import { StatCard } from '@/components/stat-card';
 import { StatusPill } from '@/components/status';
 import { linkClass } from '@/features/auth/auth-heading';
 import { adminGet } from '@/lib/api-server';
@@ -37,15 +38,8 @@ export default async function AdminOverviewPage() {
     <>
       <PageHeader title={tn('adminOverview')} />
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
-        {stats.map(({ icon: Icon, label, value, href, note }) => (
-          <Link key={label} href={href} className="grid content-start gap-2 rounded-card border border-line bg-white p-4 hover:border-green sm:p-6">
-            <span className="flex items-center gap-2 font-medium text-muted">
-              <Icon aria-hidden className="size-5 shrink-0 text-green" />
-              {label}
-            </span>
-            <strong className="text-[28px] leading-[1.3] font-semibold">{value}</strong>
-            {note && <small className="text-sm text-muted">{note}</small>}
-          </Link>
+        {stats.map((stat) => (
+          <StatCard key={stat.label} {...stat} />
         ))}
       </div>
       <div className="grid gap-4 sm:gap-6 xl:grid-cols-3">

@@ -1,10 +1,11 @@
-import { CircleCheck, Clock, TriangleAlert } from 'lucide-react';
+import { CircleCheck, CircleMinus, Clock, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 const TONES = {
   success: { icon: CircleCheck, className: 'bg-green-tint text-green' },
   pending: { icon: Clock, className: 'bg-gold-tint text-gold-text' },
   danger: { icon: TriangleAlert, className: 'bg-red-tint text-red' },
+  neutral: { icon: CircleMinus, className: 'bg-canvas text-muted' },
 };
 type Tone = keyof typeof TONES;
 

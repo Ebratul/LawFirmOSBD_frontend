@@ -1,49 +1,30 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Card, PageHeader } from '@/components/card';
-import { linkClass } from '@/features/auth/auth-heading';
-import { UPCOMING, type UpcomingModule } from '@/features/shell/nav-items';
-import { allows, getMe } from '@/lib/api-server';
+import { UPCOMING, type Section } from '@/features/shell/nav-items';
+import { lockedSection } from '@/features/shell/section-gate';
 
 interface Props {
   params: Promise<{ module: string }>;
 }
 
-async function getModule(params: Props['params']): Promise<UpcomingModule> {
+async function getSection(params: Props['params']): Promise<Section> {
   const { module: name } = await params;
-  return Object.hasOwn(UPCOMING, name) ? (name as UpcomingModule) : notFound();
+  return UPCOMING.find((key) => key === name) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: (await getTranslations('nav'))(await getModule(params)) };
+  return { title: (await getTranslations('nav'))(await getSection(params)) };
 }
 
 /** Stands in for menu entries that are not built yet. A real route replaces it automatically. */
 export default async function UpcomingPage({ params }: Props) {
-  const key = await getModule(params);
-  const name = (await getTranslations('nav'))(key);
-  const me = await getMe();
-  const locked = !me.features.includes(UPCOMING[key]);
+  const section = await getSection(params);
+  const locked = await lockedSection(section);
+  if (locked) return locked;
+  const name = (await getTranslations('nav'))(section);
   const t = await getTranslations('upcoming');
-  const ts = await getTranslations('subscription');
-  if (locked) {
-    const canSeePlan = allows(me, 'subscription:read');
-    return (
-      <>
-        <PageHeader title={name} />
-        <Card title={t('lockedTitle')}>
-          <p className="text-muted">{canSeePlan ? t('lockedOwnerText', { module: name }) : t('lockedText', { module: name })}</p>
-          {canSeePlan && (
-            <Link href="/subscription" className={linkClass}>
-              {ts('bannerLink')}
-            </Link>
-          )}
-        </Card>
-      </>
-    );
-  }
   return (
     <>
       <PageHeader title={name} />

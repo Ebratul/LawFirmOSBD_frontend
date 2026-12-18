@@ -1,3 +1,5 @@
+import type { District } from './districts';
+
 export const ROLES = ['OWNER', 'LAWYER', 'JUNIOR', 'CLERK', 'ACCOUNTANT'] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -6,7 +8,12 @@ export type Permission =
   | 'member:read'
   | 'member:manage'
   | 'activity:read'
-  | 'subscription:read';
+  | 'subscription:read'
+  | 'client:read'
+  | 'client:write'
+  | 'case:read'
+  | 'case:write'
+  | 'case:close';
 
 export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'GRACE' | 'EXPIRED';
 
@@ -78,11 +85,25 @@ export type ActivityAction =
   | 'member.disabled'
   | 'member.enabled'
   | 'invitation.sent'
-  | 'invitation.revoked';
+  | 'invitation.revoked'
+  | 'client.created'
+  | 'client.updated'
+  | 'client.archived'
+  | 'client.restored'
+  | 'case.created'
+  | 'case.updated'
+  | 'case.closed'
+  | 'case.reopened'
+  | 'hearing.scheduled'
+  | 'hearing.rescheduled'
+  | 'hearing.recorded'
+  | 'hearing.corrected';
 
 export interface Activity {
   id: string;
   action: ActivityAction;
+  entityType: string;
+  entityId: string;
   metadata: Record<string, string>;
   createdAt: string;
   actor: { id: string; name: string };
@@ -163,4 +184,76 @@ export interface Audit {
   createdAt: string;
   firmId: string | null;
   admin: { id: string; name: string };
+}
+
+export interface ClientRow {
+  id: string;
+  type: 'INDIVIDUAL' | 'ORGANIZATION';
+  name: string;
+  phone: string | null;
+  openCaseCount: number;
+}
+
+export interface Client {
+  id: string;
+  type: ClientRow['type'];
+  name: string;
+  phone: string | null;
+  contactName: string | null;
+  address: string | null;
+  note: string | null;
+  archivedAt: string | null;
+}
+
+export const CASE_CATEGORIES = ['CIVIL', 'CRIMINAL', 'FAMILY', 'WRIT', 'LABOUR', 'REVENUE', 'OTHER'] as const;
+export const PARTY_ROLES = [
+  'PLAINTIFF', 'DEFENDANT', 'COMPLAINANT', 'ACCUSED', 'PETITIONER', 'RESPONDENT', 'APPELLANT',
+] as const;
+export const COURT_LEVELS = [
+  'JUDGE_COURT', 'MAGISTRATE_COURT', 'TRIBUNAL', 'HIGH_COURT_DIVISION', 'APPELLATE_DIVISION',
+] as const;
+export const CASE_OUTCOMES = ['WON', 'LOST', 'SETTLED', 'WITHDRAWN', 'OTHER'] as const;
+
+/** Enough to recognise a case in a list. */
+export interface CaseSummary {
+  id: string;
+  clientRole: (typeof PARTY_ROLES)[number];
+  opposingParty: string;
+  category: (typeof CASE_CATEGORIES)[number];
+  caseType: string | null;
+  number: string | null;
+  year: number | null;
+  courtLevel: (typeof COURT_LEVELS)[number];
+  courtName: string | null;
+  district: District | null;
+  status: 'OPEN' | 'CLOSED';
+  client: { id: string; name: string };
+  responsible: { userId: string; name: string } | null;
+}
+
+export interface CaseRow extends CaseSummary {
+  /** Dates of hearings are plain days, "YYYY-MM-DD". */
+  nextHearing: { id: string; date: string; purpose: string } | null;
+}
+
+export interface CaseDetail extends CaseRow {
+  client: { id: string; name: string; phone: string | null; contactName: string | null };
+  lawSections: string | null;
+  filedOn: string | null;
+  note: string | null;
+  outcome: (typeof CASE_OUTCOMES)[number] | null;
+  closedOn: string | null;
+  closingNote: string | null;
+}
+
+export interface Hearing {
+  id: string;
+  date: string;
+  purpose: string;
+  status: 'SCHEDULED' | 'HELD' | 'ADJOURNED' | 'CANCELLED';
+  result: string | null;
+}
+
+export interface HearingRow extends Hearing {
+  case: CaseSummary;
 }
