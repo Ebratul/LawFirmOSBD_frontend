@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+/* Tokens from DESIGN.md. The default palette is removed, so only these colours exist. */
+@theme {
+  --color-*: initial;
+  --color-green: #006a4e;
+  --color-green-tint: #e6f2ee;
+  --color-red: #c8102e;
+  --color-red-tint: #fdecee;
+  --color-gold: #d4a017;
+  --color-gold-text: #7a5900;
+  --color-gold-tint: #fdf6e0;
+  --color-white: #ffffff;
+  --color-canvas: #f5f9f7;
+  --color-ink: #0b2e23;
+  --color-muted: #4a6b60;
+  --color-line: #d5e5df;
+  --color-field: #7a978c;
+
+  --font-sans: var(--font-hind), 'Noto Sans Bengali', system-ui, sans-serif;
+  --radius-control: 8px;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-canvas font-sans text-base leading-[1.6] text-ink;
+  }
+  h1 {
+    @apply text-2xl leading-[1.3] font-semibold sm:text-[28px];
+  }
+  h2 {
+    @apply text-xl leading-[1.4] font-semibold;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(11 46 35 / 0.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

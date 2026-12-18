@@ -1,0 +1,37 @@
+@AGENTS.md
+
+# LawFirmOSBD frontend
+
+Next.js App Router interface for LawFirmOSBD, practice management for Bangladeshi lawyers. The Express API is in the separate `LawFirmOSBD_backend` repository.
+
+## Commands
+
+| Task | Command |
+|---|---|
+| Develop | `npm run dev` |
+| Type check | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Production build | `npm run build` |
+
+## Rules
+
+1. Read `DESIGN.md` before writing interface code. Only green, red, gold and white, with their listed tints. Tailwind's other colours are switched off.
+2. All visible text goes in **both** `messages/bn.json` and `messages/en.json`. Bangla is the default.
+3. Read data in server components with `apiGet`. Change data from the browser with `apiSend` and `useSubmit`, then call `router.refresh()`.
+4. Use `reloadTo` when the signed-in person or firm changes, so no cached data remains.
+5. Hiding a button is for convenience. The API enforces every permission.
+6. Never fill a screen with sample data. Show real data, or say there is none yet.
+7. A status always has an icon and words.
+
+## Structure
+
+| Folder | Contents |
+|---|---|
+| `src/app/(auth)` | Login, sign-up, password change, invitation |
+| `src/app/(app)` | Pages for signed-in people, with the sidebar |
+| `src/features/<name>` | Parts used by one feature |
+| `src/components` | Shared parts |
+| `src/lib` | API access, types, helpers |
+| `src/i18n`, `messages` | Language setup and text |
+
+A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shell/nav-items.ts`. To build one, create `src/app/(app)/<name>/page.tsx` and remove it from that list.
