@@ -11,6 +11,7 @@ import { Notice } from './status';
 interface FormDialogProps {
   title: string;
   onClose: () => void;
+  submitLabel?: string;
   save: (form: FormData) => Promise<unknown>;
   /** A second way out of the form, such as cancelling the appointment. Always asks first. */
   remove?: { label: string; question: string; run: () => Promise<unknown> };
@@ -18,7 +19,7 @@ interface FormDialogProps {
 }
 
 /** A form in a dialog: saves, refreshes the page behind it and closes. */
-export function FormDialog({ title, onClose, save, remove, children }: FormDialogProps) {
+export function FormDialog({ title, onClose, submitLabel, save, remove, children }: FormDialogProps) {
   const tc = useTranslations('common');
   const router = useRouter();
   const [asking, setAsking] = useState(false);
@@ -42,7 +43,7 @@ export function FormDialog({ title, onClose, save, remove, children }: FormDialo
         {message && <Notice tone="danger">{message}</Notice>}
         {children(invalid)}
         <Button type="submit" pending={pending}>
-          {tc('save')}
+          {submitLabel ?? tc('save')}
         </Button>
       </form>
       {remove && !asking && (

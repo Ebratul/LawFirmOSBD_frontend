@@ -11,6 +11,7 @@ import { linkClass } from '@/features/auth/auth-heading';
 import { getCaseText } from '@/features/cases/case-text';
 import { CloseCaseButton, ReopenCaseButton } from '@/features/cases/close-case';
 import { Diary } from '@/features/cases/diary';
+import { DocumentsCard } from '@/features/documents/documents-card';
 import { SetDateButton } from '@/features/hearings/hearing-dialogs';
 import { lockedSection } from '@/features/shell/section-gate';
 import { CaseTasksCard } from '@/features/tasks/case-tasks-card';
@@ -80,6 +81,7 @@ export default async function CasePage({ params, searchParams }: Props) {
               <Diary caseId={data.id} hearings={diary.data} today={today} canWrite={canWrite} />
             </Card>
             <Pagination path={`/cases/${data.id}`} page={page} pages={Math.ceil((diary.meta?.total ?? 0) / LIMIT)} />
+            <DocumentsCard caseId={data.id} />
           </div>
         )}
         <div className="grid gap-4 sm:gap-6">
@@ -131,6 +133,7 @@ export default async function CasePage({ params, searchParams }: Props) {
               </div>
             )}
           </Card>
+          {!diary && <DocumentsCard caseId={data.id} />}
           <CaseTasksCard caseId={data.id} />
           <AppointmentsCard caseId={data.id} />
         </div>

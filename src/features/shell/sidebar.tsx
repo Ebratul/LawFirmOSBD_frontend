@@ -6,16 +6,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { Brand } from '@/components/brand';
-import type { FeatureKey } from '@/lib/types';
+import type { FeatureKey, Permission } from '@/lib/types';
 import { NAV, type Area } from './nav-items';
 
 interface MenuProps {
   area: Area;
   /** The firm's features. Leave out in the admin area, where nothing is locked. */
   features?: FeatureKey[];
+  permissions?: Permission[];
 }
 
-function NavList({ area, features, onNavigate }: MenuProps & { onNavigate?: () => void }) {
+function NavList({ area, features, permissions, onNavigate }: MenuProps & { onNavigate?: () => void }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const isCurrent = (href: string) => pathname === href || (href !== '/admin' && pathname.startsWith(`${href}/`));
@@ -25,7 +26,7 @@ function NavList({ area, features, onNavigate }: MenuProps & { onNavigate?: () =
         <div key={group ?? 'top'}>
           {group && <p className="px-3 pb-1 text-[13px] font-medium text-muted">{t(group)}</p>}
           <ul>
-            {items.map(({ key, href, icon: Icon, feature }) => (
+            {items.filter(({ permission }) => !permission || permissions?.includes(permission)).map(({ key, href, icon: Icon, feature }) => (
               <li key={key}>
                 <Link
                   href={href}

@@ -149,7 +149,15 @@
     "NEXT_DATE_EXISTS": "This case already has a next date.",
     "TASK_NOT_FOUND": "Task not found.",
     "TASK_FINISHED": "This task is already finished. Open it again to change it.",
-    "APPOINTMENT_NOT_FOUND": "This appointment is gone. It may have been cancelled."
+    "APPOINTMENT_NOT_FOUND": "This appointment is gone. It may have been cancelled.",
+    "DOCUMENT_NOT_FOUND": "Document not found.",
+    "FILE_REQUIRED": "Choose a file.",
+    "FILE_TYPE": "This type of file cannot be kept. Use PDF, JPG, PNG, DOC or DOCX.",
+    "FILE_TOO_LARGE": "The file is larger than 25 MB. Make it smaller or split it.",
+    "FILE_TYPE_MISMATCH": "The file is damaged, or its content does not match its name. Open it to check, then try again.",
+    "UPLOAD_FAILED": "The file could not be sent. Check your connection and try again.",
+    "UPLOAD_MISSING": "The file did not arrive. Please try again.",
+    "STORAGE_FULL": "Your plan has no space for this file. Tell the head of chamber."
   },
   "dashboard": {
     "title": "Today's work",
@@ -249,7 +257,11 @@
     "task_reopened": "opened a task again.",
     "appointment_created": "made an appointment for {date}.",
     "appointment_updated": "changed an appointment on {date}.",
-    "appointment_cancelled": "cancelled an appointment on {date}."
+    "appointment_cancelled": "cancelled an appointment on {date}.",
+    "document_uploaded": "added a document.",
+    "document_updated": "changed the details of a document.",
+    "document_archived": "archived a document.",
+    "document_restored": "restored a document."
   },
   "upcoming": {
     "title": "This part is being built",
@@ -701,5 +713,49 @@
     "appointmentsCount": "{count, plural, one {# appointment} other {# appointments}}",
     "tasksCount": "{count, plural, one {# task} other {# tasks}}",
     "more": "See all"
+  },
+  "documents": {
+    "title": "Documents",
+    "description": "All papers of cases and clients in one place.",
+    "add": "Add document",
+    "editTitle": "Edit document details",
+    "send": "Send file",
+    "sending": "Sending the file",
+    "sent": "{percent}% sent",
+    "file": "File or photo",
+    "fileHint": "PDF, JPG, PNG, DOC or DOCX, up to 25 MB",
+    "badFile": "Use a PDF, JPG, PNG, DOC or DOCX file, up to 25 MB",
+    "name": "Name of the document",
+    "badTitle": "Enter a name of at least 2 letters",
+    "category": "Type",
+    "searchLabel": "Name of the document",
+    "show": "Show",
+    "current": "Current",
+    "archived": "Archive",
+    "empty": "No documents yet. Add them from the page of a case to keep them with that case.",
+    "noMatch": "No document matches this search.",
+    "caseEmpty": "This case has no documents.",
+    "clientEmpty": "This client has no documents.",
+    "more": "Search all documents",
+    "newTab": "opens in a new tab",
+    "download": "download",
+    "downloadLabel": "{title}: download",
+    "editLabel": "{title}: edit",
+    "archive": "Archive",
+    "archiveText": "The document will leave the list. The file is not deleted, and you can restore it later.",
+    "restore": "Restore",
+    "restoreLabel": "{title}: restore",
+    "badCategory": "Choose the type of document"
+  },
+  "documentCategories": {
+    "VAKALATNAMA": "Vakalatnama",
+    "PLEADING": "Plaint or written statement",
+    "PETITION": "Petition",
+    "ORDER": "Order or judgment",
+    "EVIDENCE": "Evidence",
+    "DEED": "Deed",
+    "IDENTITY": "Identity paper",
+    "LETTER": "Notice or letter",
+    "OTHER": "Other"
   }
 }

@@ -14,10 +14,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <a href="#main" className="fixed -top-20 left-4 z-20 rounded-control bg-ink px-4 py-2 text-white focus:top-4">
         {t('skip')}
       </a>
-      <Sidebar area="app" features={me.features} />
+      <Sidebar area="app" features={me.features} permissions={me.permissions} />
       <div className="lg:pl-66">
         <header className="sticky top-0 z-10 flex h-16 items-center gap-1 border-b border-line bg-white px-2 sm:gap-3 sm:px-6">
-          <MobileMenu area="app" features={me.features} />
+          <MobileMenu area="app" features={me.features} permissions={me.permissions} />
           <p className="mr-auto truncate font-semibold">{me.firm.name}</p>
           <LanguageSwitch />
           <AccountMenu me={me} />

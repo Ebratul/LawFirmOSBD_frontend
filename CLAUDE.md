@@ -45,4 +45,6 @@ A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shel
 - A hearing date is a plain `YYYY-MM-DD`. Use `dayToDate`, `shiftDay` and `dhakaDay` from `src/lib/format.ts`, never `new Date(day)` alone.
 - `FormDialog` (save, refresh, close, and a second action that asks first), `DateField`, `TabLinks` and `PersonField` are shared. Use them before writing a new one.
 - The calendar stores nothing. It shows hearings, appointments and tasks, and its day list uses `HearingList`, `AppointmentList` and `TaskList`.
+- Upload with `sendFile` from `src/lib/upload.ts`. It sends the file straight to storage, then tells the API. Open a file only through `/api/v1/documents/:id/file`, and never keep the link it leads to.
+- `DocumentsCard` shows the documents of one case or one client. A nav item with a `permission` is hidden from people who do not have it.
 - `src/lib/suggestions.ts` holds case types, courts, purposes, tasks and appointments offered while typing. `src/lib/districts.ts` must match the API's list.

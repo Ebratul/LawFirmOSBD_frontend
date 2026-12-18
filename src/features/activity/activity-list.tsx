@@ -75,6 +75,14 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('appointment_updated', { date: day(metadata.date) });
       case 'appointment.cancelled':
         return t('appointment_cancelled', { date: day(metadata.date) });
+      case 'document.uploaded':
+        return t('document_uploaded');
+      case 'document.updated':
+        return t('document_updated');
+      case 'document.archived':
+        return t('document_archived');
+      case 'document.restored':
+        return t('document_restored');
     }
   }
 

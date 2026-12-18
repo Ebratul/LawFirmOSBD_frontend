@@ -17,7 +17,9 @@ export type Permission =
   | 'task:read'
   | 'task:write'
   | 'calendar:read'
-  | 'calendar:write';
+  | 'calendar:write'
+  | 'document:read'
+  | 'document:write';
 
 export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'GRACE' | 'EXPIRED';
 
@@ -115,7 +117,11 @@ export type ActivityAction =
   | 'task.reopened'
   | 'appointment.created'
   | 'appointment.updated'
-  | 'appointment.cancelled';
+  | 'appointment.cancelled'
+  | 'document.uploaded'
+  | 'document.updated'
+  | 'document.archived'
+  | 'document.restored';
 
 export interface Activity {
   id: string;
@@ -308,4 +314,24 @@ export interface CalendarDay {
   hearings: number;
   appointments: number;
   tasks: number;
+}
+
+export const DOCUMENT_CATEGORIES = [
+  'VAKALATNAMA', 'PLEADING', 'PETITION', 'ORDER', 'EVIDENCE', 'DEED', 'IDENTITY', 'LETTER', 'OTHER',
+] as const;
+
+export interface DocumentRow {
+  id: string;
+  title: string;
+  category: (typeof DOCUMENT_CATEGORIES)[number];
+  fileName: string;
+  /** In bytes. */
+  size: number;
+  /** The browser can show it. Word files are downloaded. */
+  canPreview: boolean;
+  archivedAt: string | null;
+  createdAt: string;
+  case: CaseSummary | null;
+  client: { id: string; name: string } | null;
+  uploadedBy: Person | null;
 }

@@ -2,7 +2,7 @@ import {
   Building2, CalendarDays, ChartColumn, CreditCard, FolderOpen, Gavel, History, Layers, LayoutDashboard, ListChecks,
   MessagesSquare, Scale, ShieldCheck, Sparkles, ToggleRight, UserCog, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
-import type { FeatureKey } from '@/lib/types';
+import type { FeatureKey, Permission } from '@/lib/types';
 
 /** Menu entries that are sold as a feature, with the feature that unlocks each. */
 export const SECTIONS = {
@@ -20,7 +20,7 @@ export const SECTIONS = {
 export type Section = keyof typeof SECTIONS;
 
 /** Sections that are not built yet. */
-export const UPCOMING: readonly Section[] = ['documents', 'communication', 'fees', 'reports', 'ai'];
+export const UPCOMING: readonly Section[] = ['communication', 'fees', 'reports', 'ai'];
 
 type ItemKey =
   | Section
@@ -33,6 +33,8 @@ interface NavItem {
   icon: LucideIcon;
   /** Shows a lock when the firm does not have it. */
   feature?: FeatureKey;
+  /** Left out of the menu for a person who may not open it. */
+  permission?: Permission;
 }
 
 interface NavGroup {
@@ -46,7 +48,7 @@ const APP_NAV: NavGroup[] = [
   { items: [{ key: 'dashboard', href: '/dashboard', icon: LayoutDashboard }] },
   {
     group: 'casesGroup',
-    items: [section('clients', Users), section('cases', Scale), section('hearings', Gavel), section('documents', FolderOpen)],
+    items: [section('clients', Users), section('cases', Scale), section('hearings', Gavel), { ...section('documents', FolderOpen), permission: 'document:read' }],
   },
   {
     group: 'dailyGroup',
