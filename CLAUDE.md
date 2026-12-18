@@ -17,11 +17,13 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 
 1. Read `DESIGN.md` before writing interface code. Only green, red, gold and white, with their listed tints. Tailwind's other colours are switched off.
 2. All visible text goes in **both** `messages/bn.json` and `messages/en.json`. Bangla is the default.
-3. Read data in server components with `apiGet`. Change data from the browser with `apiSend` and `useSubmit`, then call `router.refresh()`.
+3. Read data in server components with `apiGet`, or `adminGet` in the admin area. Change data from the browser with `apiSend` and `useSubmit`, then call `router.refresh()`.
 4. Use `reloadTo` when the signed-in person or firm changes, so no cached data remains.
 5. Hiding a button is for convenience. The API enforces every permission.
 6. Never fill a screen with sample data. Show real data, or say there is none yet.
 7. A status always has an icon and words.
+8. `features` from `/auth/me` decides which menu entries show a lock. Give each business entry its `feature` in `nav-items.ts`.
+9. The admin area never shows case, client or document data.
 
 ## Structure
 
@@ -29,6 +31,7 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 |---|---|
 | `src/app/(auth)` | Login, sign-up, password change, invitation |
 | `src/app/(app)` | Pages for signed-in people, with the sidebar |
+| `src/app/(admin)`, `src/app/(admin-login)` | Super Admin panel at `/admin`, with its own login and cookie |
 | `src/features/<name>` | Parts used by one feature |
 | `src/components` | Shared parts |
 | `src/lib` | API access, types, helpers |

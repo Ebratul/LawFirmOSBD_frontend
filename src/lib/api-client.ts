@@ -1,7 +1,7 @@
 import { ApiError, toApiError } from './api-error';
 
 /** Changes data from the browser. Reading happens in server components. */
-export async function apiSend(method: 'POST' | 'PATCH' | 'DELETE', path: string, body?: object): Promise<void> {
+export async function apiSend(method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: object): Promise<void> {
   let res: Response;
   try {
     res = await fetch(`/api/v1${path}`, {

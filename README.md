@@ -2,7 +2,7 @@
 
 The web interface of LawFirmOSBD, practice management for Bangladeshi lawyers, chambers and small law firms. Built with Next.js, Tailwind CSS and next-intl. Bangla by default, with English.
 
-**Working now:** sign-up with an SMS code, login, password change, team invitations and roles, chamber settings, activity list. The other menu items open a "being built" page.
+**Working now:** sign-up with an SMS code, login, password change, team invitations and roles, chamber settings, activity list, subscription page, and the Super Admin panel at `/admin` (chambers, plans, feature switches, admin activity). The other menu items open a "being built" page.
 
 ## Run
 
@@ -15,6 +15,8 @@ npm run dev
 ```
 
 Open http://localhost:3000. In development no real SMS is sent: codes and invitation links are printed in the API's terminal.
+
+To open `/admin`, first create an admin with `npm run admin:create` in the backend folder.
 
 ## Commands
 

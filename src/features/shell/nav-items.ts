@@ -1,51 +1,83 @@
 import {
-  CalendarDays, ChartColumn, CreditCard, FolderOpen, Gavel, LayoutDashboard, ListChecks,
-  MessagesSquare, Scale, ShieldCheck, Sparkles, UserCog, Users, Wallet, type LucideIcon,
+  Building2, CalendarDays, ChartColumn, CreditCard, FolderOpen, Gavel, History, Layers, LayoutDashboard, ListChecks,
+  MessagesSquare, Scale, ShieldCheck, Sparkles, ToggleRight, UserCog, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
+import type { FeatureKey } from '@/lib/types';
 
-/** Menu entries whose module is not built yet. Each opens the "being built" page. */
-export const UPCOMING = [
-  'clients', 'cases', 'hearings', 'documents', 'tasks', 'calendar',
-  'communication', 'fees', 'reports', 'ai', 'subscription',
-] as const;
-export type UpcomingModule = (typeof UPCOMING)[number];
+/** Menu entries whose module is not built yet, with the feature that unlocks each. */
+export const UPCOMING = {
+  clients: 'CLIENTS',
+  cases: 'CASES',
+  hearings: 'HEARINGS',
+  documents: 'DOCUMENTS',
+  tasks: 'TASKS',
+  calendar: 'CALENDAR',
+  communication: 'COMMUNICATION',
+  fees: 'FEES',
+  reports: 'REPORTS',
+  ai: 'AI_REQUESTS',
+} as const satisfies Record<string, FeatureKey>;
+export type UpcomingModule = keyof typeof UPCOMING;
 
-type ItemKey = UpcomingModule | 'dashboard' | 'team' | 'settings';
-type GroupKey = 'casesGroup' | 'dailyGroup' | 'firmGroup' | 'accountGroup';
+type ItemKey =
+  | UpcomingModule
+  | 'dashboard' | 'team' | 'settings' | 'subscription'
+  | 'adminOverview' | 'adminFirms' | 'adminPlans' | 'adminFeatures' | 'adminAudit';
 
-export const NAV: { group?: GroupKey; items: { key: ItemKey; icon: LucideIcon }[] }[] = [
-  { items: [{ key: 'dashboard', icon: LayoutDashboard }] },
+interface NavItem {
+  key: ItemKey;
+  href: string;
+  icon: LucideIcon;
+  /** Shows a lock when the firm does not have it. */
+  feature?: FeatureKey;
+}
+
+interface NavGroup {
+  group?: 'casesGroup' | 'dailyGroup' | 'firmGroup' | 'accountGroup';
+  items: NavItem[];
+}
+
+const upcoming = (key: UpcomingModule, icon: LucideIcon): NavItem => ({ key, icon, href: `/${key}`, feature: UPCOMING[key] });
+
+const APP_NAV: NavGroup[] = [
+  { items: [{ key: 'dashboard', href: '/dashboard', icon: LayoutDashboard }] },
   {
     group: 'casesGroup',
-    items: [
-      { key: 'clients', icon: Users },
-      { key: 'cases', icon: Scale },
-      { key: 'hearings', icon: Gavel },
-      { key: 'documents', icon: FolderOpen },
-    ],
+    items: [upcoming('clients', Users), upcoming('cases', Scale), upcoming('hearings', Gavel), upcoming('documents', FolderOpen)],
   },
   {
     group: 'dailyGroup',
-    items: [
-      { key: 'tasks', icon: ListChecks },
-      { key: 'calendar', icon: CalendarDays },
-      { key: 'communication', icon: MessagesSquare },
-    ],
+    items: [upcoming('tasks', ListChecks), upcoming('calendar', CalendarDays), upcoming('communication', MessagesSquare)],
   },
   {
     group: 'firmGroup',
     items: [
-      { key: 'fees', icon: Wallet },
-      { key: 'team', icon: UserCog },
-      { key: 'reports', icon: ChartColumn },
-      { key: 'ai', icon: Sparkles },
+      upcoming('fees', Wallet),
+      { key: 'team', href: '/team', icon: UserCog },
+      upcoming('reports', ChartColumn),
+      upcoming('ai', Sparkles),
     ],
   },
   {
     group: 'accountGroup',
     items: [
-      { key: 'settings', icon: ShieldCheck },
-      { key: 'subscription', icon: CreditCard },
+      { key: 'settings', href: '/settings', icon: ShieldCheck },
+      { key: 'subscription', href: '/subscription', icon: CreditCard },
     ],
   },
 ];
+
+const ADMIN_NAV: NavGroup[] = [
+  {
+    items: [
+      { key: 'adminOverview', href: '/admin', icon: LayoutDashboard },
+      { key: 'adminFirms', href: '/admin/firms', icon: Building2 },
+      { key: 'adminPlans', href: '/admin/plans', icon: Layers },
+      { key: 'adminFeatures', href: '/admin/features', icon: ToggleRight },
+      { key: 'adminAudit', href: '/admin/audit', icon: History },
+    ],
+  },
+];
+
+export const NAV = { app: APP_NAV, admin: ADMIN_NAV };
+export type Area = keyof typeof NAV;

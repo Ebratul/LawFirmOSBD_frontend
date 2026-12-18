@@ -1,32 +1,46 @@
 'use client';
 
-import { Menu, X } from 'lucide-react';
+import { Lock, Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { Brand } from '@/components/brand';
-import { NAV } from './nav-items';
+import type { FeatureKey } from '@/lib/types';
+import { NAV, type Area } from './nav-items';
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+interface MenuProps {
+  area: Area;
+  /** The firm's features. Leave out in the admin area, where nothing is locked. */
+  features?: FeatureKey[];
+}
+
+function NavList({ area, features, onNavigate }: MenuProps & { onNavigate?: () => void }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
+  const isCurrent = (href: string) => pathname === href || (href !== '/admin' && pathname.startsWith(`${href}/`));
   return (
-    <nav aria-label={t('label')} className="grid flex-1 content-start gap-4 overflow-y-auto px-3 py-4">
-      {NAV.map(({ group, items }) => (
+    <nav aria-label={area === 'admin' ? t('adminLabel') : t('label')} className="grid flex-1 content-start gap-4 overflow-y-auto px-3 py-4">
+      {NAV[area].map(({ group, items }) => (
         <div key={group ?? 'top'}>
           {group && <p className="px-3 pb-1 text-[13px] font-medium text-muted">{t(group)}</p>}
           <ul>
-            {items.map(({ key, icon: Icon }) => (
+            {items.map(({ key, href, icon: Icon, feature }) => (
               <li key={key}>
                 <Link
-                  href={`/${key}`}
+                  href={href}
                   onClick={onNavigate}
-                  aria-current={pathname === `/${key}` ? 'page' : undefined}
-                  className="group grid min-h-11 grid-cols-[20px_1fr] items-center gap-3 rounded-control px-3 font-medium hover:bg-green-tint aria-[current=page]:bg-green aria-[current=page]:text-white"
+                  aria-current={isCurrent(href) ? 'page' : undefined}
+                  className="group grid min-h-11 grid-cols-[20px_1fr_auto] items-center gap-3 rounded-control px-3 font-medium hover:bg-green-tint aria-[current=page]:bg-green aria-[current=page]:text-white"
                 >
                   <Icon aria-hidden className="size-5 text-muted group-aria-[current=page]:text-white" />
                   {t(key)}
+                  {feature && features && !features.includes(feature) && (
+                    <span>
+                      <Lock aria-hidden className="size-4 text-muted group-aria-[current=page]:text-white" />
+                      <span className="sr-only">{t('locked')}</span>
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}
@@ -37,19 +51,19 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export function Sidebar() {
+export function Sidebar(props: MenuProps) {
   return (
     <aside className="fixed inset-y-0 left-0 hidden w-66 flex-col border-r border-line bg-white lg:flex">
       <div className="flex h-16 shrink-0 items-center border-b border-line px-6">
         <Brand />
       </div>
-      <NavList />
+      <NavList {...props} />
     </aside>
   );
 }
 
 /** Below 1024 px the same menu opens in a native dialog, which handles focus and Escape. */
-export function MobileMenu() {
+export function MobileMenu(props: MenuProps) {
   const t = useTranslations('nav');
   const tc = useTranslations('common');
   const dialog = useRef<HTMLDialogElement>(null);
@@ -67,7 +81,7 @@ export function MobileMenu() {
               <X aria-hidden className="size-5" />
             </button>
           </div>
-          <NavList onNavigate={close} />
+          <NavList {...props} onNavigate={close} />
         </div>
       </dialog>
     </>

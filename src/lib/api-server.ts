@@ -1,9 +1,9 @@
 import 'server-only';
 import { cookies, headers } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { toApiError } from './api-error';
-import type { Me, PageMeta, Permission } from './types';
+import type { Admin, Me, PageMeta, Permission } from './types';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:5000';
 
@@ -21,13 +21,19 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
   });
 }
 
-/** Reads from the API as the signed-in person. Sends them to login when the session has ended. */
-export async function apiGet<T>(path: string): Promise<{ data: T; meta?: PageMeta }> {
+async function read<T>(path: string, loginPage: string): Promise<{ data: T; meta?: PageMeta }> {
   const res = await request(path);
-  if (res.status === 401) redirect('/login');
+  if (res.status === 401) redirect(loginPage);
+  if (res.status === 404) notFound();
   if (!res.ok) throw await toApiError(res);
   return res.json();
 }
+
+/** Reads from the API as the signed-in person. Sends them to login when the session has ended. */
+export const apiGet = <T>(path: string) => read<T>(path, '/login');
+
+/** Reads from the API as the signed-in Super Admin. */
+export const adminGet = <T>(path: string) => read<T>(`/admin${path}`, '/admin/login');
 
 /** A public lookup that sends a secret in the body instead of the URL. */
 export async function apiLookup<T>(path: string, body: object): Promise<T | undefined> {
@@ -43,8 +49,10 @@ export async function apiLookup<T>(path: string, body: object): Promise<T | unde
 
 export const getMe = cache(async (): Promise<Me> => (await apiGet<Me>('/auth/me')).data);
 
-export async function isSignedIn(): Promise<boolean> {
-  return (await request('/auth/me')).ok;
+export const getAdmin = cache(async (): Promise<Admin> => (await adminGet<Admin>('/auth/me')).data);
+
+export async function isSignedIn(path: '/auth/me' | '/admin/auth/me' = '/auth/me'): Promise<boolean> {
+  return (await request(path)).ok;
 }
 
 export const allows = (me: Me, permission: Permission): boolean => me.permissions.includes(permission);
