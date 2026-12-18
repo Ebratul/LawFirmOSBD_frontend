@@ -54,7 +54,7 @@ function NavList({ area, features, permissions, onNavigate }: MenuProps & { onNa
 
 export function Sidebar(props: MenuProps) {
   return (
-    <aside className="fixed inset-y-0 left-0 hidden w-66 flex-col border-r border-line bg-white lg:flex">
+    <aside className="fixed inset-y-0 left-0 hidden w-66 flex-col border-r border-line bg-white lg:flex print:hidden">
       <div className="flex h-16 shrink-0 items-center border-b border-line px-6">
         <Brand />
       </div>

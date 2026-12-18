@@ -7,7 +7,7 @@ export function DetailList({ items }: { items: [label: string, value: ReactNode]
       {items.map(
         ([label, value]) =>
           value && (
-            <div key={label} className="grid gap-x-4 py-3 first:pt-0 last:pb-0 sm:grid-cols-[160px_minmax(0,1fr)]">
+            <div key={label} className="grid gap-x-4 py-3 first:pt-0 last:pb-0 sm:grid-cols-[160px_minmax(0,1fr)] print:grid-cols-[160px_minmax(0,1fr)] print:py-2">
               <dt className="text-muted">{label}</dt>
               <dd className="break-words whitespace-pre-line">{value}</dd>
             </div>

@@ -47,4 +47,7 @@ A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shel
 - The calendar stores nothing. It shows hearings, appointments and tasks, and its day list uses `HearingList`, `AppointmentList` and `TaskList`.
 - Upload with `sendFile` from `src/lib/upload.ts`. It sends the file straight to storage, then tells the API. Open a file only through `/api/v1/documents/:id/file`, and never keep the link it leads to.
 - `DocumentsCard` shows the documents of one case or one client. A nav item with a `permission` is hidden from people who do not have it.
-- `src/lib/suggestions.ts` holds case types, courts, purposes, tasks and appointments offered while typing. `src/lib/districts.ts` must match the API's list.
+- Money is integer poisha. Show it with `format.number(poisha / 100, TAKA)`, take it with `AmountField` and `readAmount`, and write it out with `amountInWords`. Never do sums in the browser.
+- A payment form makes one `requestId` when it opens and keeps it, so a second try cannot save the money twice.
+- For a page that prints, give menus and buttons `print:hidden`.
+- `src/lib/suggestions.ts` holds case types, courts, purposes, tasks, fees and appointments offered while typing. `src/lib/districts.ts` must match the API's list.

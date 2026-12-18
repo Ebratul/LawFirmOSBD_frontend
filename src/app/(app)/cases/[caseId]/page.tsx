@@ -12,6 +12,7 @@ import { getCaseText } from '@/features/cases/case-text';
 import { CloseCaseButton, ReopenCaseButton } from '@/features/cases/close-case';
 import { Diary } from '@/features/cases/diary';
 import { DocumentsCard } from '@/features/documents/documents-card';
+import { FeesCard } from '@/features/fees/fees-card';
 import { SetDateButton } from '@/features/hearings/hearing-dialogs';
 import { lockedSection } from '@/features/shell/section-gate';
 import { CaseTasksCard } from '@/features/tasks/case-tasks-card';
@@ -133,6 +134,7 @@ export default async function CasePage({ params, searchParams }: Props) {
               </div>
             )}
           </Card>
+          <FeesCard caseId={data.id} />
           {!diary && <DocumentsCard caseId={data.id} />}
           <CaseTasksCard caseId={data.id} />
           <AppointmentsCard caseId={data.id} />

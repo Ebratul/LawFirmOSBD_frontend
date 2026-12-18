@@ -11,12 +11,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const t = await getTranslations('common');
   return (
     <>
-      <a href="#main" className="fixed -top-20 left-4 z-20 rounded-control bg-ink px-4 py-2 text-white focus:top-4">
+      <a href="#main" className="fixed -top-20 left-4 z-20 rounded-control bg-ink px-4 py-2 text-white focus:top-4 print:hidden">
         {t('skip')}
       </a>
       <Sidebar area="app" features={me.features} permissions={me.permissions} />
-      <div className="lg:pl-66">
-        <header className="sticky top-0 z-10 flex h-16 items-center gap-1 border-b border-line bg-white px-2 sm:gap-3 sm:px-6">
+      <div className="lg:pl-66 print:pl-0">
+        <header className="sticky top-0 z-10 flex h-16 items-center gap-1 border-b border-line bg-white px-2 sm:gap-3 sm:px-6 print:hidden">
           <MobileMenu area="app" features={me.features} permissions={me.permissions} />
           <p className="mr-auto truncate font-semibold">{me.firm.name}</p>
           <LanguageSwitch />

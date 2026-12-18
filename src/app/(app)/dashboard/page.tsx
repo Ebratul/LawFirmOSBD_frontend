@@ -8,6 +8,7 @@ import { StatusPill } from '@/components/status';
 import { ActivityList } from '@/features/activity/activity-list';
 import { AppointmentList } from '@/features/appointments/appointment-list';
 import { linkClass } from '@/features/auth/auth-heading';
+import { MoneyStats } from '@/features/fees/money-stats';
 import { HearingList } from '@/features/hearings/hearing-list';
 import { TaskList } from '@/features/tasks/task-list';
 import { loadTeam } from '@/features/team/load-team';
@@ -155,6 +156,7 @@ export default async function DashboardPage() {
         {me.features.includes('TASKS') && <MyTasks me={me} today={today} />}
         {allows(me, 'activity:read') && <OwnerCards hasCases={hasCases} />}
       </div>
+      {me.features.includes('FEES') && allows(me, 'fee:read') && <MoneyStats />}
     </>
   );
 }

@@ -20,6 +20,7 @@ export const SUGGESTIONS = {
       'নকল তোলা', 'ওকালতনামা দাখিল', 'সময়ের আবেদন লেখা', 'জবাব লেখা', 'আরজি লেখা', 'কোর্ট ফি কেনা', 'দলিল সংগ্রহ',
       'সাক্ষীকে খবর দেওয়া', 'মক্কেলকে তারিখ জানানো', 'নথি দেখা',
     ],
+    fee: ['চুক্তি ফি', 'হাজিরা ফি', 'পরামর্শ ফি', 'কোর্ট ফি ও স্ট্যাম্প', 'নকল তোলার খরচ', 'যাতায়াত খরচ'],
     appointment: ['মক্কেলের সাথে পরামর্শ', 'দলিল দেখা', 'সাক্ষীর প্রস্তুতি', 'আপস আলোচনা', 'চেম্বারের সভা'],
   },
   en: {
@@ -44,6 +45,7 @@ export const SUGGESTIONS = {
       'Collect certified copy', 'File vakalatnama', 'Write time petition', 'Write written statement', 'Write plaint',
       'Buy court fees', 'Collect documents', 'Inform the witness', 'Tell the client the date', 'Inspect the record',
     ],
+    fee: ['Contract fee', 'Appearance fee', 'Consultation fee', 'Court fees and stamps', 'Certified copy costs', 'Travel costs'],
     appointment: ['Client consultation', 'Document review', 'Witness preparation', 'Settlement talks', 'Chamber meeting'],
   },
 } as const;

@@ -19,7 +19,9 @@ export type Permission =
   | 'calendar:read'
   | 'calendar:write'
   | 'document:read'
-  | 'document:write';
+  | 'document:write'
+  | 'fee:read'
+  | 'fee:write';
 
 export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'GRACE' | 'EXPIRED';
 
@@ -121,7 +123,12 @@ export type ActivityAction =
   | 'document.uploaded'
   | 'document.updated'
   | 'document.archived'
-  | 'document.restored';
+  | 'document.restored'
+  | 'fee.added'
+  | 'fee.updated'
+  | 'fee.cancelled'
+  | 'payment.received'
+  | 'payment.cancelled';
 
 export interface Activity {
   id: string;
@@ -334,4 +341,51 @@ export interface DocumentRow {
   case: CaseSummary | null;
   client: { id: string; name: string } | null;
   uploadedBy: Person | null;
+}
+
+export const PAYMENT_METHODS = ['CASH', 'BKASH', 'NAGAD', 'BANK', 'CHEQUE', 'OTHER'] as const;
+
+/** Money belongs to a case, or to a client when there is no case. */
+interface Account {
+  case: CaseSummary | null;
+  client: { id: string; name: string } | null;
+}
+
+export interface Fee extends Account {
+  id: string;
+  title: string;
+  amountPoisha: number;
+  /** A plain day, "YYYY-MM-DD". */
+  agreedOn: string;
+}
+
+export interface FeeTotals {
+  agreedPoisha: number;
+  paidPoisha: number;
+  duePoisha: number;
+  paidTodayPoisha: number;
+  paidThisMonthPoisha: number;
+}
+
+/** A case or client that still owes money. The client is always given, also for a case. */
+export interface Due {
+  case: CaseSummary | null;
+  client: { id: string; name: string; phone: string | null };
+  agreedPoisha: number;
+  paidPoisha: number;
+  duePoisha: number;
+}
+
+export interface Payment extends Account {
+  id: string;
+  receiptNo: number;
+  amountPoisha: number;
+  /** What was still due just after this payment. */
+  duePoisha: number;
+  paidOn: string;
+  method: (typeof PAYMENT_METHODS)[number];
+  reference: string | null;
+  payerName: string;
+  receivedBy: Person | null;
+  cancelled: { reason: string; at: string; by: Person | null } | null;
 }

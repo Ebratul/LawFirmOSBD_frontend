@@ -1,11 +1,11 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { linkClass } from '@/features/auth/auth-heading';
-import { dayToDate, formatPhone, isDay } from '@/lib/format';
+import { dayToDate, formatPhone, isDay, localDigits } from '@/lib/format';
 import { ROLES, type Activity, type Role } from '@/lib/types';
 
 /** Where the thing that changed can be seen. */
-const PAGES: Partial<Record<string, string>> = { client: '/clients', case: '/cases' };
+const PAGES: Partial<Record<string, string>> = { client: '/clients', case: '/cases', payment: '/fees/receipts' };
 
 const isRole = (value: string | undefined): value is Role => ROLES.includes(value as Role);
 
@@ -13,6 +13,7 @@ export function ActivityList({ items }: { items: Activity[] }) {
   const t = useTranslations('activity');
   const tr = useTranslations('roles');
   const format = useFormatter();
+  const locale = useLocale();
 
   function describe({ action, metadata }: Activity): string {
     const role = (value: string | undefined) => (isRole(value) ? tr(value) : '');
@@ -83,6 +84,16 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('document_archived');
       case 'document.restored':
         return t('document_restored');
+      case 'fee.added':
+        return t('fee_added');
+      case 'fee.updated':
+        return t('fee_updated');
+      case 'fee.cancelled':
+        return t('fee_cancelled');
+      case 'payment.received':
+        return t('payment_received', { number: localDigits(metadata.receipt ?? '', locale) });
+      case 'payment.cancelled':
+        return t('payment_cancelled', { number: localDigits(metadata.receipt ?? '', locale) });
     }
   }
 

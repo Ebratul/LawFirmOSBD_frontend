@@ -18,7 +18,8 @@ export async function SubscriptionBanner({ me }: { me: Me }) {
   if (status === 'ACTIVE' || (status === 'TRIAL' && !trialEndsSoon)) return null;
 
   return (
-    <Notice tone={status === 'EXPIRED' ? 'danger' : 'pending'}>
+    <div className="print:hidden">
+      <Notice tone={status === 'EXPIRED' ? 'danger' : 'pending'}>
       <span>
         {status === 'TRIAL' && t('bannerTrial', { date: day(periodEnd) })}
         {status === 'GRACE' && t('bannerGrace', { date: day(graceEndsAt) })}
@@ -29,6 +30,7 @@ export async function SubscriptionBanner({ me }: { me: Me }) {
           </Link>
         )}
       </span>
-    </Notice>
+      </Notice>
+    </div>
   );
 }

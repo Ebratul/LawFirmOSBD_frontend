@@ -12,6 +12,7 @@ import { CaseList } from '@/features/cases/case-list';
 import { ArchiveButton } from '@/features/clients/archive-button';
 import { EditClientButton } from '@/features/clients/client-dialog';
 import { DocumentsCard } from '@/features/documents/documents-card';
+import { FeesCard } from '@/features/fees/fees-card';
 import { lockedSection } from '@/features/shell/section-gate';
 import { allows, apiGet, getMe } from '@/lib/api-server';
 import { dhakaDay, formatPhone, pageNumber } from '@/lib/format';
@@ -78,6 +79,7 @@ export default async function ClientPage({ params, searchParams }: Props) {
           <CaseList cases={cases.data} today={dhakaDay(new Date())} />
         </Card>
       )}
+      <FeesCard clientId={client.id} canAdd={!client.archivedAt} />
       <DocumentsCard clientId={client.id} canAdd={!client.archivedAt} />
       {cases && <Pagination path={`/clients/${client.id}`} page={page} pages={Math.ceil((cases.meta?.total ?? 0) / LIMIT)} />}
     </>
