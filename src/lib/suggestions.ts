@@ -16,6 +16,11 @@ export const SUGGESTIONS = {
       'হাজিরা', 'সমন ফেরত', 'জবাব দাখিল', 'ইস্যু গঠন', 'চার্জ শুনানি', 'জামিন শুনানি', 'সাক্ষ্য গ্রহণ', 'জেরা',
       'যুক্তিতর্ক', 'আদেশ', 'রায়', 'আপস', 'তদন্ত প্রতিবেদন', 'নিষেধাজ্ঞা শুনানি',
     ],
+    task: [
+      'নকল তোলা', 'ওকালতনামা দাখিল', 'সময়ের আবেদন লেখা', 'জবাব লেখা', 'আরজি লেখা', 'কোর্ট ফি কেনা', 'দলিল সংগ্রহ',
+      'সাক্ষীকে খবর দেওয়া', 'মক্কেলকে তারিখ জানানো', 'নথি দেখা',
+    ],
+    appointment: ['মক্কেলের সাথে পরামর্শ', 'দলিল দেখা', 'সাক্ষীর প্রস্তুতি', 'আপস আলোচনা', 'চেম্বারের সভা'],
   },
   en: {
     caseType: [
@@ -35,5 +40,10 @@ export const SUGGESTIONS = {
       'Witness examination', 'Cross-examination', 'Argument', 'Order', 'Judgment', 'Compromise',
       'Investigation report', 'Injunction hearing',
     ],
+    task: [
+      'Collect certified copy', 'File vakalatnama', 'Write time petition', 'Write written statement', 'Write plaint',
+      'Buy court fees', 'Collect documents', 'Inform the witness', 'Tell the client the date', 'Inspect the record',
+    ],
+    appointment: ['Client consultation', 'Document review', 'Witness preparation', 'Settlement talks', 'Chamber meeting'],
   },
 } as const;

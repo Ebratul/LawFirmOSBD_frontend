@@ -4,8 +4,9 @@ import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/card';
 import { CaseForm } from '@/features/cases/case-form';
 import { ClientPicker } from '@/features/cases/client-picker';
-import { loadClient, loadTeam } from '@/features/cases/load-form';
+import { loadClient } from '@/features/cases/load-form';
 import { lockedSection } from '@/features/shell/section-gate';
+import { loadTeam } from '@/features/team/load-team';
 import { allows, getMe } from '@/lib/api-server';
 import { dhakaDay } from '@/lib/format';
 

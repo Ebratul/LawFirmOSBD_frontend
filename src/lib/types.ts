@@ -13,7 +13,11 @@ export type Permission =
   | 'client:write'
   | 'case:read'
   | 'case:write'
-  | 'case:close';
+  | 'case:close'
+  | 'task:read'
+  | 'task:write'
+  | 'calendar:read'
+  | 'calendar:write';
 
 export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'GRACE' | 'EXPIRED';
 
@@ -63,6 +67,12 @@ export interface Member {
   joinedAt: string;
 }
 
+/** A team member, where only the name matters. */
+export interface Person {
+  userId: string;
+  name: string;
+}
+
 export interface Invitation {
   id: string;
   phone: string;
@@ -97,7 +107,15 @@ export type ActivityAction =
   | 'hearing.scheduled'
   | 'hearing.rescheduled'
   | 'hearing.recorded'
-  | 'hearing.corrected';
+  | 'hearing.corrected'
+  | 'task.created'
+  | 'task.updated'
+  | 'task.done'
+  | 'task.cancelled'
+  | 'task.reopened'
+  | 'appointment.created'
+  | 'appointment.updated'
+  | 'appointment.cancelled';
 
 export interface Activity {
   id: string;
@@ -228,7 +246,7 @@ export interface CaseSummary {
   district: District | null;
   status: 'OPEN' | 'CLOSED';
   client: { id: string; name: string };
-  responsible: { userId: string; name: string } | null;
+  responsible: Person | null;
 }
 
 export interface CaseRow extends CaseSummary {
@@ -256,4 +274,38 @@ export interface Hearing {
 
 export interface HearingRow extends Hearing {
   case: CaseSummary;
+}
+
+export interface Task {
+  id: string;
+  title: string;
+  note: string | null;
+  /** A plain day, "YYYY-MM-DD". */
+  dueOn: string | null;
+  urgent: boolean;
+  status: 'TODO' | 'DONE' | 'CANCELLED';
+  finishedAt: string | null;
+  assignee: Person | null;
+  case: CaseSummary | null;
+}
+
+export interface Appointment {
+  id: string;
+  title: string;
+  date: string;
+  /** "HH:MM" in Dhaka, 24 hours. */
+  startTime: string;
+  endTime: string | null;
+  place: string | null;
+  note: string | null;
+  client: { id: string; name: string; phone: string | null } | null;
+  case: CaseSummary | null;
+  member: Person | null;
+}
+
+export interface CalendarDay {
+  date: string;
+  hearings: number;
+  appointments: number;
+  tasks: number;
 }

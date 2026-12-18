@@ -43,4 +43,6 @@ A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shel
 
 - `useCaseText()` (or `getCaseText()` in an async page) builds the title, number and court of a case. Do not join them by hand: the order of names depends on the client's role.
 - A hearing date is a plain `YYYY-MM-DD`. Use `dayToDate`, `shiftDay` and `dhakaDay` from `src/lib/format.ts`, never `new Date(day)` alone.
-- `src/lib/suggestions.ts` holds case types, courts and purposes offered while typing. `src/lib/districts.ts` must match the API's list.
+- `FormDialog` (save, refresh, close, and a second action that asks first), `DateField`, `TabLinks` and `PersonField` are shared. Use them before writing a new one.
+- The calendar stores nothing. It shows hearings, appointments and tasks, and its day list uses `HearingList`, `AppointmentList` and `TaskList`.
+- `src/lib/suggestions.ts` holds case types, courts, purposes, tasks and appointments offered while typing. `src/lib/districts.ts` must match the API's list.

@@ -6,6 +6,7 @@ import { buttonClass } from '@/components/button';
 import { Card, PageHeader } from '@/components/card';
 import { Field } from '@/components/field';
 import { Pagination } from '@/components/pagination';
+import { TabLinks } from '@/components/tab-links';
 import { CaseList } from '@/features/cases/case-list';
 import { SetDateButton } from '@/features/hearings/hearing-dialogs';
 import { HearingList } from '@/features/hearings/hearing-list';
@@ -92,24 +93,15 @@ export default async function HearingsPage({ searchParams }: Props) {
   return (
     <>
       <PageHeader title={t('title')} />
-      <nav aria-label={t('viewLabel')} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-        {VIEWS.filter((item) => item !== 'undated' || hasCases).map((item) => {
-          const count = counts[item] ?? 0;
-          return (
-            <Link
-              key={item}
-              href={item === 'day' ? '/hearings' : `/hearings?view=${item}`}
-              aria-current={item === view ? 'page' : undefined}
-              className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-field bg-white px-4 font-medium hover:bg-green-tint aria-[current=page]:border-green aria-[current=page]:bg-green aria-[current=page]:text-white"
-            >
-              {label[item]}
-              {count > 0 && (
-                <span className="rounded-full bg-red-tint px-2 text-sm font-semibold text-red">{format.number(count)}</span>
-              )}
-            </Link>
-          );
-        })}
-      </nav>
+      <TabLinks
+        label={t('viewLabel')}
+        tabs={VIEWS.filter((item) => item !== 'undated' || hasCases).map((item) => ({
+          href: item === 'day' ? '/hearings' : `/hearings?view=${item}`,
+          label: label[item],
+          current: item === view,
+          count: counts[item],
+        }))}
+      />
       <Card title={view === 'day' ? format.dateTime(dayToDate(day), { dateStyle: 'full' }) : label[view]}>
         {view === 'day' && (
           <div className="mb-6">

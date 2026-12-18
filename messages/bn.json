@@ -22,7 +22,8 @@
     "all": "সব",
     "today": "আজ",
     "choose": "বেছে নিন",
-    "call": "ফোন"
+    "call": "ফোন",
+    "no": "না"
   },
   "nav": {
     "label": "প্রধান মেনু",
@@ -145,7 +146,10 @@
     "HEARING_NOT_FOUND": "তারিখটি পাওয়া যায়নি।",
     "HEARING_RECORDED": "এই তারিখের ফল আগেই লেখা হয়েছে। পাতাটি আবার খুলুন।",
     "HEARING_IN_FUTURE": "তারিখটি এখনো আসেনি, তাই ফল লেখা যাবে না।",
-    "NEXT_DATE_EXISTS": "এই মামলার একটি ধার্য তারিখ আগেই আছে।"
+    "NEXT_DATE_EXISTS": "এই মামলার একটি ধার্য তারিখ আগেই আছে।",
+    "TASK_NOT_FOUND": "টাস্কটি পাওয়া যায়নি।",
+    "TASK_FINISHED": "টাস্কটি আগেই শেষ হয়েছে। বদলাতে হলে আগে আবার চালু করুন।",
+    "APPOINTMENT_NOT_FOUND": "সাক্ষাৎটি আর নেই। হয়তো বাতিল হয়েছে।"
   },
   "dashboard": {
     "title": "আজকের কাজ",
@@ -169,7 +173,11 @@
     "tomorrowTitle": "আগামীকাল",
     "tomorrowEmpty": "আগামীকাল কোনো শুনানি নেই।",
     "stepCaseDone": "মামলা যোগ করা হয়েছে",
-    "stepCaseAction": "মামলা যোগ করুন"
+    "stepCaseAction": "মামলা যোগ করুন",
+    "appointmentsTitle": "আজকের সাক্ষাৎ",
+    "appointmentsEmpty": "আজ কোনো সাক্ষাৎ নেই।",
+    "tasksTitle": "আমার টাস্ক",
+    "tasksEmpty": "আপনার কোনো টাস্ক বাকি নেই।"
   },
   "team": {
     "title": "টিম",
@@ -233,7 +241,15 @@
     "hearing_scheduled": "{date} ধার্য তারিখ দিয়েছেন।",
     "hearing_rescheduled": "ধার্য তারিখ {from} থেকে {to} করেছেন।",
     "hearing_recorded": "{date} তারিখের ফল লিখেছেন।",
-    "hearing_corrected": "{date} তারিখের লেখা ঠিক করেছেন।"
+    "hearing_corrected": "{date} তারিখের লেখা ঠিক করেছেন।",
+    "task_created": "একটি টাস্ক যোগ করেছেন।",
+    "task_updated": "একটি টাস্ক বদলেছেন।",
+    "task_done": "একটি টাস্ক শেষ করেছেন।",
+    "task_cancelled": "একটি টাস্ক বাতিল করেছেন।",
+    "task_reopened": "একটি টাস্ক আবার চালু করেছেন।",
+    "appointment_created": "{date} তারিখে একটি সাক্ষাৎ রেখেছেন।",
+    "appointment_updated": "{date} তারিখের একটি সাক্ষাৎ বদলেছেন।",
+    "appointment_cancelled": "{date} তারিখের একটি সাক্ষাৎ বাতিল করেছেন।"
   },
   "upcoming": {
     "title": "এই অংশ তৈরি হচ্ছে",
@@ -615,5 +631,75 @@
     "JAMALPUR": "জামালপুর",
     "NETROKONA": "নেত্রকোণা",
     "SHERPUR": "শেরপুর"
+  },
+  "tasks": {
+    "title": "টাস্ক",
+    "description": "কার কী কাজ বাকি।",
+    "add": "টাস্ক যোগ করুন",
+    "editTitle": "টাস্ক বদলান",
+    "viewLabel": "কোন টাস্ক",
+    "viewMine": "আমার",
+    "viewAll": "সবার",
+    "viewOverdue": "সময় পার",
+    "viewDone": "শেষ হয়েছে",
+    "mineEmpty": "আপনার কোনো টাস্ক বাকি নেই।",
+    "allEmpty": "চেম্বারে কোনো টাস্ক বাকি নেই।",
+    "overdueEmpty": "কোনো টাস্কের সময় পার হয়নি।",
+    "doneEmpty": "এখনো কোনো টাস্ক শেষ হয়নি।",
+    "caseEmpty": "এই মামলার কোনো টাস্ক বাকি নেই।",
+    "what": "কী কাজ",
+    "who": "কে করবেন",
+    "dueOn": "কবের মধ্যে",
+    "urgent": "জরুরি",
+    "note": "নোট",
+    "badTitle": "কী কাজ, তা লিখুন",
+    "badDate": "সঠিক তারিখ দিন",
+    "overdue": "সময় পার হয়েছে",
+    "finishedOn": "{date} তারিখে শেষ হয়েছে",
+    "markDone": "শেষ",
+    "doneLabel": "{title}: শেষ হয়েছে",
+    "editLabel": "{title}: বদলান",
+    "reopen": "আবার চালু করুন",
+    "reopenLabel": "{title}: আবার চালু করুন",
+    "cancel": "টাস্ক বাতিল করুন",
+    "cancelText": "টাস্কটি আর কোনো তালিকায় দেখা যাবে না।"
+  },
+  "appointments": {
+    "add": "সাক্ষাৎ যোগ করুন",
+    "editTitle": "সাক্ষাৎ বদলান",
+    "comingTitle": "সামনের সাক্ষাৎ",
+    "comingEmpty": "সামনে কোনো সাক্ষাৎ নেই।",
+    "what": "কী বিষয়ে",
+    "date": "তারিখ",
+    "startTime": "শুরু",
+    "endTime": "শেষ (না দিলেও চলে)",
+    "who": "চেম্বার থেকে কে থাকবেন",
+    "place": "কোথায়",
+    "placeHint": "যেমন চেম্বার, বার লাইব্রেরি বা ফোনে",
+    "note": "নোট",
+    "timeRange": "{start} থেকে {end}",
+    "badTitle": "কী বিষয়ে সাক্ষাৎ, তা লিখুন",
+    "badDate": "সঠিক তারিখ দিন",
+    "badStart": "শুরুর সময় দিন",
+    "badEnd": "শুরুর পরের সময় দিন",
+    "editLabel": "{title}: বদলান",
+    "cancel": "সাক্ষাৎ বাতিল করুন",
+    "cancelText": "সাক্ষাৎটি ক্যালেন্ডার থেকে চলে যাবে। এটি আর ফেরানো যাবে না।"
+  },
+  "calendar": {
+    "title": "ক্যালেন্ডার",
+    "whoLabel": "কার ক্যালেন্ডার",
+    "everyone": "সবার",
+    "mine": "আমার",
+    "previousMonth": "আগের মাস",
+    "nextMonth": "পরের মাস",
+    "dayEmpty": "এই দিনে কিছু নেই।",
+    "hearings": "শুনানি",
+    "appointments": "সাক্ষাৎ",
+    "tasks": "টাস্ক",
+    "hearingsCount": "{count, number}টি শুনানি",
+    "appointmentsCount": "{count, number}টি সাক্ষাৎ",
+    "tasksCount": "{count, number}টি টাস্ক",
+    "more": "সব দেখুন"
   }
 }

@@ -9,18 +9,19 @@ import { Card } from '@/components/card';
 import { Field, SelectField, SuggestField, TextArea } from '@/components/field';
 import { Notice } from '@/components/status';
 import { linkClass } from '@/features/auth/auth-heading';
+import { PersonField } from '@/features/team/person-field';
 import { apiSend } from '@/lib/api-client';
 import { DIVISIONS } from '@/lib/districts';
 import { text } from '@/lib/format';
 import { SUGGESTIONS } from '@/lib/suggestions';
-import { CASE_CATEGORIES, COURT_LEVELS, PARTY_ROLES, type CaseDetail } from '@/lib/types';
+import { CASE_CATEGORIES, COURT_LEVELS, PARTY_ROLES, type CaseDetail, type Person } from '@/lib/types';
 import { useSubmit } from '@/lib/use-submit';
 
 interface CaseFormProps {
   client: { id: string; name: string };
   /** Where another client can be chosen. */
   pickPath: string;
-  team: { userId: string; name: string }[];
+  team: Person[];
   today: string;
   value?: CaseDetail;
 }
@@ -138,14 +139,7 @@ export function CaseForm({ client, pickPath, team, today, value }: CaseFormProps
         <div className={GRID}>
           <Field name="lawSections" maxLength={300} autoComplete="off" defaultValue={value?.lawSections ?? ''} label={optional(t('lawSections'))} hint={t('lawHint')} />
           <Field name="filedOn" type="date" max={today} defaultValue={value?.filedOn ?? ''} label={optional(t('filedOn'))} error={invalid('filedOn') && t('badPast')} />
-          <SelectField name="responsibleId" defaultValue={value?.responsible?.userId ?? ''} label={optional(t('responsible'))}>
-            <option value="">{t('nobody')}</option>
-            {team.map((member) => (
-              <option key={member.userId} value={member.userId}>
-                {member.name}
-              </option>
-            ))}
-          </SelectField>
+          <PersonField name="responsibleId" label={optional(t('responsible'))} team={team} current={value?.responsible} />
           <div className="sm:col-span-2">
             <TextArea name="note" maxLength={5000} defaultValue={value?.note ?? ''} label={optional(t('note'))} />
           </div>

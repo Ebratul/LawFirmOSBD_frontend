@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
-/** Native dialog: keeps focus inside, closes with Escape and returns focus when closed. */
+/** Native dialog: starts in the first field, keeps focus inside, closes with Escape and returns focus when closed. */
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const t = useTranslations('common');
@@ -13,6 +13,8 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    // The browser would choose the close button, because it comes first.
+    dialog?.querySelector<HTMLElement>('form :is(input, select, textarea)')?.focus();
     return () => dialog?.close();
   }, []);
 

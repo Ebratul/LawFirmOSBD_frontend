@@ -16,11 +16,11 @@ interface HearingListProps {
 export function HearingList({ hearings, today, canWrite, showDate = true }: HearingListProps) {
   const text = useCaseText();
   return (
-    <ul className="divide-y divide-line">
+    <ul className="@container divide-y divide-line">
       {hearings.map((hearing) => {
         const title = text.title(hearing.case);
         return (
-          <li key={hearing.id} className="grid gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <li key={hearing.id} className="grid gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0 @md:grid-cols-[minmax(0,1fr)_auto] @md:items-center">
             <div className="grid min-w-0 gap-1">
               {showDate && <DayLabel day={hearing.date} today={today} />}
               <Link href={`/cases/${hearing.case.id}`} className="font-semibold text-green hover:underline">

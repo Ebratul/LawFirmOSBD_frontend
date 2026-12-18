@@ -6,12 +6,14 @@ import { Card, PageHeader } from '@/components/card';
 import { DetailList, PhoneLink } from '@/components/detail-list';
 import { Pagination } from '@/components/pagination';
 import { Notice, StatusPill } from '@/components/status';
+import { AppointmentsCard } from '@/features/appointments/appointments-card';
 import { linkClass } from '@/features/auth/auth-heading';
 import { getCaseText } from '@/features/cases/case-text';
 import { CloseCaseButton, ReopenCaseButton } from '@/features/cases/close-case';
 import { Diary } from '@/features/cases/diary';
 import { SetDateButton } from '@/features/hearings/hearing-dialogs';
 import { lockedSection } from '@/features/shell/section-gate';
+import { CaseTasksCard } from '@/features/tasks/case-tasks-card';
 import { allows, apiGet, getMe } from '@/lib/api-server';
 import { dayToDate, dhakaDay, formatPhone, pageNumber } from '@/lib/format';
 import type { CaseDetail, Hearing } from '@/lib/types';
@@ -80,54 +82,58 @@ export default async function CasePage({ params, searchParams }: Props) {
             <Pagination path={`/cases/${data.id}`} page={page} pages={Math.ceil((diary.meta?.total ?? 0) / LIMIT)} />
           </div>
         )}
-        <Card title={t('details')}>
-          <DetailList
-            items={[
-              [
-                t('client'),
-                <>
-                  {me.features.includes('CLIENTS') ? (
-                    <Link href={`/clients/${data.client.id}`} className={linkClass}>
-                      {data.client.name}
-                    </Link>
-                  ) : (
-                    data.client.name
-                  )}{' '}
-                  ({tp(data.clientRole)})
-                </>,
-              ],
-              [
-                tc('call'),
-                data.client.phone && (
+        <div className="grid gap-4 sm:gap-6">
+          <Card title={t('details')}>
+            <DetailList
+              items={[
+                [
+                  t('client'),
                   <>
-                    <PhoneLink phone={data.client.phone} text={formatPhone(data.client.phone)} />
-                    {data.client.contactName && ` (${data.client.contactName})`}
-                  </>
-                ),
-              ],
-              [t('opposingParty'), data.opposingParty],
-              [t('category'), tk(data.category)],
-              [t('number'), text.reference(data)],
-              [t('court'), text.court(data)],
-              [t('courtLevel'), data.courtName && tl(data.courtLevel)],
-              [t('lawSections'), data.lawSections],
-              [t('filedOn'), day(data.filedOn)],
-              [t('responsible'), data.responsible?.name],
-              [t('note'), data.note],
-              [t('closingNote'), data.closingNote],
-            ]}
-          />
-          {(canWrite || canClose) && (
-            <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
-              {canWrite && (
-                <Link href={`/cases/${data.id}/edit`} className={buttonClass('secondary')}>
-                  {tc('edit')}
-                </Link>
-              )}
-              {canClose && (open ? <CloseCaseButton caseId={data.id} today={today} /> : <ReopenCaseButton caseId={data.id} />)}
-            </div>
-          )}
-        </Card>
+                    {me.features.includes('CLIENTS') ? (
+                      <Link href={`/clients/${data.client.id}`} className={linkClass}>
+                        {data.client.name}
+                      </Link>
+                    ) : (
+                      data.client.name
+                    )}{' '}
+                    ({tp(data.clientRole)})
+                  </>,
+                ],
+                [
+                  tc('call'),
+                  data.client.phone && (
+                    <>
+                      <PhoneLink phone={data.client.phone} text={formatPhone(data.client.phone)} />
+                      {data.client.contactName && ` (${data.client.contactName})`}
+                    </>
+                  ),
+                ],
+                [t('opposingParty'), data.opposingParty],
+                [t('category'), tk(data.category)],
+                [t('number'), text.reference(data)],
+                [t('court'), text.court(data)],
+                [t('courtLevel'), data.courtName && tl(data.courtLevel)],
+                [t('lawSections'), data.lawSections],
+                [t('filedOn'), day(data.filedOn)],
+                [t('responsible'), data.responsible?.name],
+                [t('note'), data.note],
+                [t('closingNote'), data.closingNote],
+              ]}
+            />
+            {(canWrite || canClose) && (
+              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
+                {canWrite && (
+                  <Link href={`/cases/${data.id}/edit`} className={buttonClass('secondary')}>
+                    {tc('edit')}
+                  </Link>
+                )}
+                {canClose && (open ? <CloseCaseButton caseId={data.id} today={today} /> : <ReopenCaseButton caseId={data.id} />)}
+              </div>
+            )}
+          </Card>
+          <CaseTasksCard caseId={data.id} />
+          <AppointmentsCard caseId={data.id} />
+        </div>
       </div>
     </>
   );

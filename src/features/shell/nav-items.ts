@@ -20,7 +20,7 @@ export const SECTIONS = {
 export type Section = keyof typeof SECTIONS;
 
 /** Sections that are not built yet. */
-export const UPCOMING: readonly Section[] = ['documents', 'tasks', 'calendar', 'communication', 'fees', 'reports', 'ai'];
+export const UPCOMING: readonly Section[] = ['documents', 'communication', 'fees', 'reports', 'ai'];
 
 type ItemKey =
   | Section

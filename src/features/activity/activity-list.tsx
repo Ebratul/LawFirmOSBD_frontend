@@ -59,6 +59,22 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('hearing_recorded', { date: day(metadata.date) });
       case 'hearing.corrected':
         return t('hearing_corrected', { date: day(metadata.date) });
+      case 'task.created':
+        return t('task_created');
+      case 'task.updated':
+        return t('task_updated');
+      case 'task.done':
+        return t('task_done');
+      case 'task.cancelled':
+        return t('task_cancelled');
+      case 'task.reopened':
+        return t('task_reopened');
+      case 'appointment.created':
+        return t('appointment_created', { date: day(metadata.date) });
+      case 'appointment.updated':
+        return t('appointment_updated', { date: day(metadata.date) });
+      case 'appointment.cancelled':
+        return t('appointment_cancelled', { date: day(metadata.date) });
     }
   }
 

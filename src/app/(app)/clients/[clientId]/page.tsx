@@ -7,6 +7,7 @@ import { Card, PageHeader } from '@/components/card';
 import { DetailList, PhoneLink } from '@/components/detail-list';
 import { Pagination } from '@/components/pagination';
 import { StatusPill } from '@/components/status';
+import { AppointmentsCard } from '@/features/appointments/appointments-card';
 import { CaseList } from '@/features/cases/case-list';
 import { ArchiveButton } from '@/features/clients/archive-button';
 import { EditClientButton } from '@/features/clients/client-dialog';
@@ -58,6 +59,7 @@ export default async function ClientPage({ params, searchParams }: Props) {
           </div>
         )}
       </Card>
+      <AppointmentsCard clientId={client.id} canAdd={!client.archivedAt} />
       {cases && (
         <Card
           title={t('casesTitle')}

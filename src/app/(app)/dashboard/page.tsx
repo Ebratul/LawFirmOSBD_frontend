@@ -6,11 +6,14 @@ import { Card, PageHeader } from '@/components/card';
 import { StatCard } from '@/components/stat-card';
 import { StatusPill } from '@/components/status';
 import { ActivityList } from '@/features/activity/activity-list';
+import { AppointmentList } from '@/features/appointments/appointment-list';
 import { linkClass } from '@/features/auth/auth-heading';
 import { HearingList } from '@/features/hearings/hearing-list';
+import { TaskList } from '@/features/tasks/task-list';
+import { loadTeam } from '@/features/team/load-team';
 import { allows, apiGet, getMe } from '@/lib/api-server';
 import { dhakaDay, shiftDay } from '@/lib/format';
-import type { Activity, CaseRow, HearingRow, Member } from '@/lib/types';
+import type { Activity, Appointment, CaseRow, HearingRow, Me, Member, Task } from '@/lib/types';
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('nav'))('dashboard') };
@@ -50,6 +53,30 @@ async function DayCard({ day, today, canWrite }: { day: string; today: string; c
     <Card title={isToday ? t('todayTitle') : t('tomorrowTitle')} action={<Link href={`/hearings?date=${day}`} className={linkClass}>{tc('seeAll')}</Link>}>
       {data.length === 0 && <p className="text-muted">{isToday ? t('todayEmpty') : t('tomorrowEmpty')}</p>}
       <HearingList hearings={data} today={today} canWrite={canWrite && isToday} showDate={false} />
+    </Card>
+  );
+}
+
+async function TodayAppointments({ me, today }: { me: Me; today: string }) {
+  const t = await getTranslations('dashboard');
+  const tc = await getTranslations('common');
+  const { data } = await apiGet<Appointment[]>(`/appointments?from=${today}&to=${today}&limit=10`);
+  return (
+    <Card title={t('appointmentsTitle')} action={<Link href="/calendar" className={linkClass}>{tc('seeAll')}</Link>}>
+      {data.length === 0 && <p className="text-muted">{t('appointmentsEmpty')}</p>}
+      <AppointmentList appointments={data} today={today} canWrite={allows(me, 'calendar:write')} team={await loadTeam()} showDate={false} />
+    </Card>
+  );
+}
+
+async function MyTasks({ me, today }: { me: Me; today: string }) {
+  const t = await getTranslations('dashboard');
+  const tc = await getTranslations('common');
+  const { data } = await apiGet<Task[]>(`/tasks?assigneeId=${me.user.id}&limit=5`);
+  return (
+    <Card title={t('tasksTitle')} action={<Link href="/tasks" className={linkClass}>{tc('seeAll')}</Link>}>
+      {data.length === 0 && <p className="text-muted">{t('tasksEmpty')}</p>}
+      <TaskList tasks={data} today={today} canWrite={allows(me, 'task:write')} team={await loadTeam()} />
     </Card>
   );
 }
@@ -124,6 +151,8 @@ export default async function DashboardPage() {
             <DayCard day={shiftDay(today, 1)} today={today} canWrite={canWrite} />
           </>
         )}
+        {me.features.includes('CALENDAR') && <TodayAppointments me={me} today={today} />}
+        {me.features.includes('TASKS') && <MyTasks me={me} today={today} />}
         {allows(me, 'activity:read') && <OwnerCards hasCases={hasCases} />}
       </div>
     </>

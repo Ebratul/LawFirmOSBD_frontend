@@ -54,7 +54,7 @@ function ClientDialog({ client, nextPath = '/clients/', onClose }: ClientDialogP
     <Dialog title={client ? t('editTitle') : t('add')} onClose={onClose}>
       <form onSubmit={onSubmit} noValidate className="grid gap-4">
         {message && <Notice tone="danger">{message}</Notice>}
-        <Field name="name" maxLength={150} autoFocus autoComplete="off" required defaultValue={client?.name} label={t('name')} error={invalid('name') && tf('name')} />
+        <Field name="name" maxLength={150} autoComplete="off" required defaultValue={client?.name} label={t('name')} error={invalid('name') && tf('name')} />
         <Field name="phone" type="tel" autoComplete="off" defaultValue={client?.phone ? formatPhone(client.phone) : ''} label={tc('optional', { label: t('phone') })} error={invalid('phone') && tf('phone')} />
         <SelectField name="type" defaultValue={client?.type} label={t('type')}>
           <option value="INDIVIDUAL">{t('INDIVIDUAL')}</option>

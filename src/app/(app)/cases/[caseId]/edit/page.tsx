@@ -5,8 +5,9 @@ import { PageHeader } from '@/components/card';
 import { CaseForm } from '@/features/cases/case-form';
 import { getCaseText } from '@/features/cases/case-text';
 import { ClientPicker } from '@/features/cases/client-picker';
-import { loadClient, loadTeam } from '@/features/cases/load-form';
+import { loadClient } from '@/features/cases/load-form';
 import { lockedSection } from '@/features/shell/section-gate';
+import { loadTeam } from '@/features/team/load-team';
 import { allows, apiGet, getMe } from '@/lib/api-server';
 import { dhakaDay } from '@/lib/format';
 import type { CaseDetail } from '@/lib/types';
@@ -41,7 +42,7 @@ export default async function EditCasePage({ params, searchParams }: Props) {
         <CaseForm
           client={client ? await loadClient(String(client)) : data.client}
           pickPath={`${path}?pick=1`}
-          team={await loadTeam(data.responsible)}
+          team={await loadTeam()}
           today={dhakaDay(new Date())}
           value={data}
         />

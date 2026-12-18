@@ -22,7 +22,8 @@
     "all": "All",
     "today": "Today",
     "choose": "Choose",
-    "call": "Phone"
+    "call": "Phone",
+    "no": "No"
   },
   "nav": {
     "label": "Main menu",
@@ -145,7 +146,10 @@
     "HEARING_NOT_FOUND": "Hearing not found.",
     "HEARING_RECORDED": "The result of this date is already recorded. Reload the page.",
     "HEARING_IN_FUTURE": "This date has not come yet, so it has no result.",
-    "NEXT_DATE_EXISTS": "This case already has a next date."
+    "NEXT_DATE_EXISTS": "This case already has a next date.",
+    "TASK_NOT_FOUND": "Task not found.",
+    "TASK_FINISHED": "This task is already finished. Open it again to change it.",
+    "APPOINTMENT_NOT_FOUND": "This appointment is gone. It may have been cancelled."
   },
   "dashboard": {
     "title": "Today's work",
@@ -169,7 +173,11 @@
     "tomorrowTitle": "Tomorrow",
     "tomorrowEmpty": "No hearings tomorrow.",
     "stepCaseDone": "Case added",
-    "stepCaseAction": "Add a case"
+    "stepCaseAction": "Add a case",
+    "appointmentsTitle": "Today’s appointments",
+    "appointmentsEmpty": "No appointments today.",
+    "tasksTitle": "My tasks",
+    "tasksEmpty": "You have no waiting tasks."
   },
   "team": {
     "title": "Team",
@@ -233,7 +241,15 @@
     "hearing_scheduled": "set a hearing for {date}.",
     "hearing_rescheduled": "moved a hearing from {from} to {to}.",
     "hearing_recorded": "recorded the result of {date}.",
-    "hearing_corrected": "corrected the entry of {date}."
+    "hearing_corrected": "corrected the entry of {date}.",
+    "task_created": "added a task.",
+    "task_updated": "changed a task.",
+    "task_done": "finished a task.",
+    "task_cancelled": "cancelled a task.",
+    "task_reopened": "opened a task again.",
+    "appointment_created": "made an appointment for {date}.",
+    "appointment_updated": "changed an appointment on {date}.",
+    "appointment_cancelled": "cancelled an appointment on {date}."
   },
   "upcoming": {
     "title": "This part is being built",
@@ -615,5 +631,75 @@
     "JAMALPUR": "Jamalpur",
     "NETROKONA": "Netrokona",
     "SHERPUR": "Sherpur"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "description": "Who has what to do.",
+    "add": "Add task",
+    "editTitle": "Edit task",
+    "viewLabel": "Which tasks",
+    "viewMine": "Mine",
+    "viewAll": "Everyone",
+    "viewOverdue": "Overdue",
+    "viewDone": "Finished",
+    "mineEmpty": "You have no waiting tasks.",
+    "allEmpty": "The chamber has no waiting tasks.",
+    "overdueEmpty": "No task is overdue.",
+    "doneEmpty": "No task is finished yet.",
+    "caseEmpty": "This case has no waiting tasks.",
+    "what": "What to do",
+    "who": "Who will do it",
+    "dueOn": "Due date",
+    "urgent": "Urgent",
+    "note": "Note",
+    "badTitle": "Write what has to be done",
+    "badDate": "Enter a valid date",
+    "overdue": "Overdue",
+    "finishedOn": "Finished on {date}",
+    "markDone": "Done",
+    "doneLabel": "{title}: done",
+    "editLabel": "{title}: edit",
+    "reopen": "Open again",
+    "reopenLabel": "{title}: open again",
+    "cancel": "Cancel task",
+    "cancelText": "The task will no longer be in any list."
+  },
+  "appointments": {
+    "add": "Add appointment",
+    "editTitle": "Edit appointment",
+    "comingTitle": "Coming appointments",
+    "comingEmpty": "No coming appointments.",
+    "what": "About what",
+    "date": "Date",
+    "startTime": "Start",
+    "endTime": "End (optional)",
+    "who": "Who attends from the chamber",
+    "place": "Where",
+    "placeHint": "Such as chamber, bar library or by phone",
+    "note": "Note",
+    "timeRange": "{start} to {end}",
+    "badTitle": "Write what the appointment is about",
+    "badDate": "Enter a valid date",
+    "badStart": "Enter the start time",
+    "badEnd": "Enter a time after the start",
+    "editLabel": "{title}: edit",
+    "cancel": "Cancel appointment",
+    "cancelText": "The appointment will leave the calendar. It cannot be brought back."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "whoLabel": "Whose calendar",
+    "everyone": "Everyone",
+    "mine": "Mine",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dayEmpty": "Nothing on this day.",
+    "hearings": "Hearings",
+    "appointments": "Appointments",
+    "tasks": "Tasks",
+    "hearingsCount": "{count, plural, one {# hearing} other {# hearings}}",
+    "appointmentsCount": "{count, plural, one {# appointment} other {# appointments}}",
+    "tasksCount": "{count, plural, one {# task} other {# tasks}}",
+    "more": "See all"
   }
 }

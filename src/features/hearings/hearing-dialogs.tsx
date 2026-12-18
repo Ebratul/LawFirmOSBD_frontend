@@ -1,51 +1,15 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { useState, type ReactNode, type SubmitEvent } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/button';
-import { Dialog } from '@/components/dialog';
+import { DateField } from '@/components/date-field';
 import { SuggestField, TextArea } from '@/components/field';
-import { Notice } from '@/components/status';
+import { FormDialog } from '@/components/form-dialog';
 import { apiSend } from '@/lib/api-client';
 import { text } from '@/lib/format';
 import { SUGGESTIONS } from '@/lib/suggestions';
 import type { Hearing } from '@/lib/types';
-import { useSubmit } from '@/lib/use-submit';
-import { DateField } from './date-field';
-
-interface FormProps {
-  title: string;
-  onClose: () => void;
-  save: (form: FormData) => Promise<unknown>;
-  children: (invalid: (field: string) => boolean) => ReactNode;
-}
-
-function FormDialog({ title, onClose, save, children }: FormProps) {
-  const tc = useTranslations('common');
-  const router = useRouter();
-  const { submit, pending, message, invalid } = useSubmit();
-
-  async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    if (!(await submit(() => save(form)))) return;
-    router.refresh();
-    onClose();
-  }
-
-  return (
-    <Dialog title={title} onClose={onClose}>
-      <form onSubmit={onSubmit} noValidate className="grid gap-4">
-        {message && <Notice tone="danger">{message}</Notice>}
-        {children(invalid)}
-        <Button type="submit" pending={pending}>
-          {tc('save')}
-        </Button>
-      </form>
-    </Dialog>
-  );
-}
 
 function PurposeField({ name = 'purpose', defaultValue, error }: { name?: string; defaultValue?: string; error: boolean }) {
   const t = useTranslations('hearings');
@@ -72,7 +36,7 @@ function DateDialog({ caseId, hearing, onClose }: { caseId: string; hearing?: He
     >
       {(invalid) => (
         <>
-          <DateField name="date" label={t('date')} defaultValue={hearing?.date} error={invalid('date') && t('badDate')} />
+          <DateField inCourt required name="date" label={t('date')} defaultValue={hearing?.date} error={invalid('date') && t('badDate')} />
           <PurposeField defaultValue={hearing?.purpose} error={invalid('purpose')} />
         </>
       )}
@@ -116,7 +80,7 @@ function ResultDialog({ hearing, onClose }: { hearing: Hearing; onClose: () => v
             <h3 className="text-lg font-semibold">{t('nextTitle')}</h3>
             {!noNext && (
               <>
-                <DateField name="date" label={t('date')} error={invalid('next.date') && t('badNext')} />
+                <DateField inCourt required name="date" label={t('date')} error={invalid('next.date') && t('badNext')} />
                 {/* An adjourned hearing usually keeps its purpose, so it is filled in again. */}
                 <PurposeField key={status} defaultValue={status === 'ADJOURNED' ? hearing.purpose : ''} error={invalid('next.purpose')} />
               </>
