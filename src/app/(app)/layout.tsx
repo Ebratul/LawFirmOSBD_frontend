@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { LanguageSwitch } from '@/components/language-switch';
+import { DeletionBanner } from '@/features/settings/deletion-banner';
 import { AccountMenu } from '@/features/shell/account-menu';
 import { MobileMenu, Sidebar } from '@/features/shell/sidebar';
 import { SubscriptionBanner } from '@/features/subscription/banner';
@@ -23,6 +24,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <AccountMenu me={me} />
         </header>
         <main id="main" tabIndex={-1} className="mx-auto grid max-w-7xl gap-4 p-4 outline-none sm:gap-6 sm:p-6">
+          <DeletionBanner me={me} />
           <SubscriptionBanner me={me} />
           {children}
         </main>

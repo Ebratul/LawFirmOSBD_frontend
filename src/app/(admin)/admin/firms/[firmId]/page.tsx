@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Card, PageHeader } from '@/components/card';
+import { Notice } from '@/components/status';
 import { FeatureControl } from '@/features/admin/feature-control';
 import { FirmStatus } from '@/features/admin/firm-status';
 import { SubscriptionEditor } from '@/features/admin/subscription-editor';
@@ -36,6 +37,13 @@ export default async function AdminFirmPage({ params }: { params: Promise<{ firm
         description={t('joined', { date: format.dateTime(new Date(firm.createdAt), { dateStyle: 'long' }) })}
         action={<FirmStatus status={firm.status} subscription={entitlements.status} />}
       />
+      {firm.deletionDueAt && (
+        <Notice tone="danger">
+          {t(firm.status === 'SUSPENDED' ? 'deletionHeld' : 'deletionPending', {
+            date: format.dateTime(new Date(firm.deletionDueAt), { dateStyle: 'long' }),
+          })}
+        </Notice>
+      )}
       <div className="grid gap-4 sm:gap-6 xl:grid-cols-2">
         <Card title={t('subscription')}>
           <PlanSummary {...entitlements} />

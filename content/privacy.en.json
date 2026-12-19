@@ -31,7 +31,8 @@
       "Login records: about 30 days after the login runs out.",
       "Known devices: 90 days.",
       "The chamber's information: as long as the account exists. We do not delete it by ourselves when the subscription ends.",
-      "When the head of chamber asks in writing for deletion: we delete within 30 days. Backup copies disappear about 35 days after that. If the law obliges us to keep something, we keep only that and tell you."
+      "The head of chamber can delete the chamber from Settings. Everything is deleted after a wait of 14 days, and it can be cancelled before that. If you cannot log in, ask in writing and we delete within 30 days. Backup copies disappear about 35 days after that. If the law obliges us to keep something, we keep only that and tell you.",
+      "What we keep after a chamber is deleted: the list of what it paid us and what we changed in its account, and the date of deletion with the number of clients, cases and documents deleted. No client's name or paper is kept."
     ] },
     { "title": "How we protect it", "list": [
       "All traffic is encrypted (HTTPS).",

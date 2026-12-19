@@ -3,7 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Card, PageHeader } from '@/components/card';
 import { linkClass } from '@/features/auth/auth-heading';
+import { DeleteFirm } from '@/features/settings/deletion';
 import { DevicesCard } from '@/features/settings/devices-card';
+import { ExportCard } from '@/features/settings/export-card';
 import { NameForm } from '@/features/settings/name-form';
 import { TwoStep } from '@/features/settings/two-step';
 import { allows, getMe } from '@/lib/api-server';
@@ -59,6 +61,17 @@ export default async function SettingsPage() {
           </ul>
         </Card>
         <DevicesCard />
+        {allows(me, 'firm:manage') && (
+          <>
+            <ExportCard />
+            {!me.firm.deletionDueAt && (
+              <Card title={t('delete')}>
+                <p className="mb-4 text-muted">{t('deleteText')}</p>
+                <DeleteFirm name={me.firm.name} />
+              </Card>
+            )}
+          </>
+        )}
       </div>
     </>
   );

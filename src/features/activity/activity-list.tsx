@@ -24,6 +24,12 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('firm_created');
       case 'firm.renamed':
         return t('firm_renamed', { to: to ?? '' });
+      case 'firm.exported':
+        return t('firm_exported');
+      case 'firm.deletion_requested':
+        return t('firm_deletion_requested');
+      case 'firm.deletion_cancelled':
+        return t('firm_deletion_cancelled');
       case 'member.joined':
         return t('member_joined', { role: role(metadata.role) });
       case 'member.role_changed':

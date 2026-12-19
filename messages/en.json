@@ -179,7 +179,10 @@
     "NOT_YOUR_NOTE": "Only the person who wrote this note can change it.",
     "WRONG_PASSWORD": "The password is wrong.",
     "TWO_STEP_REQUIRED": "The head of chamber cannot turn off the SMS code.",
-    "SESSION_NOT_FOUND": "This device was already signed out."
+    "SESSION_NOT_FOUND": "This device was already signed out.",
+    "WRONG_FIRM_NAME": "The name of the chamber does not match. Type it exactly as shown.",
+    "DELETION_PENDING": "The chamber is already going to be deleted.",
+    "EXPORT_PASS_NEEDED": "The time for downloading is over. Give your password again."
   },
   "dashboard": {
     "title": "Today's work",
@@ -259,7 +262,25 @@
     "signOutLabel": "Sign out {name}",
     "signOutText": "{name} will be signed out.",
     "signOutOthers": "Sign out all others",
-    "signOutOthersText": "You stay signed in on this device only."
+    "signOutOthersText": "You stay signed in on this device only.",
+    "export": "Download all the chamber's information",
+    "exportText": "You get clients, cases, dates, accounts and notes in one Excel file. Uploaded papers come in a zip file, in folders named after the client and the case. This works even after the subscription ends.",
+    "exportStart": "Get a copy",
+    "exportContinue": "Continue",
+    "exportRecords": "All records (Excel)",
+    "exportDocuments": "All papers (zip)",
+    "exportPart": "Papers, part {part, number} (zip)",
+    "exportFiles": "{count, plural, one {# file} other {# files}}",
+    "exportNoFiles": "No papers are uploaded, so there is no zip file.",
+    "exportCare": "The links work for one hour. The files hold your clients' private information, so do not leave them on someone else's computer.",
+    "delete": "Delete the chamber",
+    "deleteText": "After 14 days the clients, cases, accounts, papers and team accounts are deleted forever. Any head of chamber can cancel before that. Download all the information first.",
+    "deleteQuestion": "Everything will be deleted 14 days from now and cannot be brought back. Every head of chamber will be told by SMS.",
+    "deleteName": "To confirm, type the name of the chamber: {name}",
+    "deleteConfirm": "Delete after 14 days",
+    "deleteCancel": "Cancel the deletion",
+    "deletePending": "After {date} all information of this chamber will be deleted. To keep it, cancel before then. If you need a copy, download it from Settings.",
+    "deletePendingMember": "After {date} all information of this chamber will be deleted. If you have a question, talk to the head of chamber."
   },
   "activity": {
     "title": "Activity",
@@ -312,7 +333,10 @@
     "template_removed": "removed an SMS template.",
     "note_added": "wrote a note of a talk with a client.",
     "note_updated": "changed a note of a talk.",
-    "note_removed": "removed a note of a talk."
+    "note_removed": "removed a note of a talk.",
+    "firm_exported": "opened the download of all the chamber's information",
+    "firm_deletion_requested": "asked to delete the chamber",
+    "firm_deletion_cancelled": "cancelled deleting the chamber"
   },
   "upcoming": {
     "title": "This part is being built",
@@ -450,7 +474,9 @@
     "auditText": "Everything admins have changed. This list cannot be edited or deleted.",
     "auditEmpty": "Nothing yet.",
     "auditReason": "Reason: {reason}",
-    "noPrice": "Price not set"
+    "noPrice": "Price not set",
+    "deletionPending": "The head of chamber asked for deletion. After {date} all information will be deleted.",
+    "deletionHeld": "The head of chamber asked for deletion, but nothing is deleted while the account is suspended. Activating it starts a new 14 days."
   },
   "audit": {
     "admin_signed_in": "signed in",
@@ -1104,7 +1130,7 @@
     "answers": {
       "clerk": "They see cases and dates, and can take money and give a receipt. They do not see the chamber’s total income.",
       "trialEnd": "You can read everything as before, but not add anything new. With a plan, everything works again.",
-      "leave": "Yes. If the head of chamber asks in writing, we give a copy within 30 days. If you ask us to delete it, we do.",
+      "leave": "Yes. The head of chamber can download all records and papers from Settings at any time, even after the subscription ends, and can also delete the chamber.",
       "smart": "No. Everything works in the browser of your phone. There is nothing to install.",
       "reminder": "No. The court’s order and cause list are what counts. An SMS can also be late because of the network."
     }

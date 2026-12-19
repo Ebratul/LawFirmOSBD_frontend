@@ -70,13 +70,21 @@ export interface Me {
   user: { id: string; name: string; phone: string };
   /** A code by SMS when signing in on a new device. */
   twoStep: { enabled: boolean; required: boolean };
-  firm: { id: string; name: string };
+  /** `deletionDueAt` is set while the chamber waits to be deleted. */
+  firm: { id: string; name: string; deletionDueAt: string | null };
   role: Role;
   permissions: Permission[];
   firms: { id: string; name: string; role: Role }[];
   subscription: { status: SubscriptionStatus; periodEnd: string | null; graceEndsAt: string | null };
   /** Features this firm can use now. */
   features: FeatureKey[];
+}
+
+/** One zip file of documents in a copy of the whole chamber. */
+export interface ExportPart {
+  part: number;
+  files: number;
+  bytes: number;
 }
 
 export interface Member {
@@ -112,6 +120,9 @@ export interface InvitationPreview {
 export type ActivityAction =
   | 'firm.created'
   | 'firm.renamed'
+  | 'firm.exported'
+  | 'firm.deletion_requested'
+  | 'firm.deletion_cancelled'
   | 'member.joined'
   | 'member.role_changed'
   | 'member.disabled'
@@ -194,6 +205,7 @@ export interface AdminFirm {
   name: string;
   status: 'ACTIVE' | 'SUSPENDED';
   createdAt: string;
+  deletionDueAt: string | null;
   owners: { name: string; phone: string }[];
   overrides: { featureKey: FeatureKey; enabled: boolean; limit: number | null; expiresAt: string | null; reason: string }[];
   entitlements: Entitlements;
