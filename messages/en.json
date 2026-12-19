@@ -24,7 +24,8 @@
     "choose": "Choose",
     "call": "Phone",
     "no": "No",
-    "print": "Print or PDF"
+    "print": "Print or PDF",
+    "confirm": "Confirm"
   },
   "nav": {
     "label": "Main menu",
@@ -103,13 +104,14 @@
     "inviteExisting": "Confirm with your LawFirmOSBD password.",
     "inviteButton": "Join",
     "inviteInvalidTitle": "This invitation no longer works",
-    "inviteInvalidText": "It has expired, was cancelled, or was already used. Ask the head of chamber for a new one."
+    "inviteInvalidText": "It has expired, was cancelled, or was already used. Ask the head of chamber for a new one.",
+    "loginCodeSent": "This device is new. Enter the 6-digit code sent to {phone}."
   },
   "fields": {
     "phone": "Enter a valid mobile number, for example 01712-345678",
     "code": "Enter the 6-digit code",
     "name": "Enter a name of at least 2 characters",
-    "firmName": "Enter a name of at least 2 characters",
+    "firmName": "Enter a name of at least 2 characters, without a web address",
     "password": "Enter a password of at least 10 characters"
   },
   "errors": {
@@ -173,7 +175,10 @@
     "TEMPLATE_NOT_FOUND": "This template is gone. Reload the page.",
     "TOO_MANY_TEMPLATES": "A chamber can keep 50 templates. Remove one first.",
     "NOTE_NOT_FOUND": "This note is gone. Reload the page.",
-    "NOT_YOUR_NOTE": "Only the person who wrote this note can change it."
+    "NOT_YOUR_NOTE": "Only the person who wrote this note can change it.",
+    "WRONG_PASSWORD": "The password is wrong.",
+    "TWO_STEP_REQUIRED": "The head of chamber cannot turn off the SMS code.",
+    "SESSION_NOT_FOUND": "This device was already signed out."
   },
   "dashboard": {
     "title": "Today's work",
@@ -237,7 +242,23 @@
     "changePassword": "Change password",
     "changePasswordText": "You will need a code from an SMS. All devices will be logged out.",
     "activity": "Activity list",
-    "activityText": "Who changed team and chamber details, and when."
+    "activityText": "Who changed team and chamber details, and when.",
+    "twoStep": "SMS code on a new device",
+    "twoStepText": "When this is on, signing in on a new phone or computer needs a code by SMS as well as the password.",
+    "twoStepOwner": "Always on for the head of chamber. Signing in on a new phone or computer needs a code by SMS as well as the password.",
+    "twoStepOn": "Turn on the SMS code",
+    "twoStepOff": "Turn off the SMS code",
+    "devices": "Where you are signed in",
+    "devicesText": "If you see one you do not know, sign it out and change your password.",
+    "unknownDevice": "Unknown device",
+    "thisDevice": "This device",
+    "signedInAt": "Signed in: {time}",
+    "seenAt": "Last used: {time}",
+    "signOut": "Sign out",
+    "signOutLabel": "Sign out {name}",
+    "signOutText": "{name} will be signed out.",
+    "signOutOthers": "Sign out all others",
+    "signOutOthersText": "You stay signed in on this device only."
   },
   "activity": {
     "title": "Activity",

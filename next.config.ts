@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: [
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           // Invitation links contain a token. Never pass them to another site.
           { key: 'Referrer-Policy', value: 'same-origin' },

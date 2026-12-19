@@ -57,8 +57,19 @@ export interface Entitlements {
   features: FeatureAccess[];
 }
 
+/** A browser where this person is signed in. */
+export interface Session {
+  id: string;
+  userAgent: string | null;
+  current: boolean;
+  seenAt: string;
+  createdAt: string;
+}
+
 export interface Me {
   user: { id: string; name: string; phone: string };
+  /** A code by SMS when signing in on a new device. */
+  twoStep: { enabled: boolean; required: boolean };
   firm: { id: string; name: string };
   role: Role;
   permissions: Permission[];

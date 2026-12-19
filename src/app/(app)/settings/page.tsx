@@ -3,7 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Card, PageHeader } from '@/components/card';
 import { linkClass } from '@/features/auth/auth-heading';
+import { DevicesCard } from '@/features/settings/devices-card';
 import { NameForm } from '@/features/settings/name-form';
+import { TwoStep } from '@/features/settings/two-step';
 import { allows, getMe } from '@/lib/api-server';
 import { formatPhone } from '@/lib/format';
 
@@ -38,6 +40,9 @@ export default async function SettingsPage() {
         <Card title={t('security')}>
           <ul className="divide-y divide-line">
             <li className="py-3 first:pt-0 last:pb-0">
+              <TwoStep {...me.twoStep} />
+            </li>
+            <li className="py-3 first:pt-0 last:pb-0">
               <Link href="/forgot-password" className={linkClass}>
                 {t('changePassword')}
               </Link>
@@ -53,6 +58,7 @@ export default async function SettingsPage() {
             )}
           </ul>
         </Card>
+        <DevicesCard />
       </div>
     </>
   );

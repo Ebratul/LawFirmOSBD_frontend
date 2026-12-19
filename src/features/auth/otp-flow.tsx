@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState, type ReactNode, type SubmitEvent } from 'react';
+import { useState, type ReactNode, type SubmitEvent } from 'react';
 import { Button } from '@/components/button';
 import { Field } from '@/components/field';
 import { Notice } from '@/components/status';
@@ -9,8 +9,7 @@ import { apiSend } from '@/lib/api-client';
 import { text } from '@/lib/format';
 import { useSubmit } from '@/lib/use-submit';
 import { linkClass } from './auth-heading';
-
-const RESEND_SECONDS = 60;
+import { CodeField, ResendCode } from './code-step';
 
 interface OtpFlowProps {
   otpPath: string;
@@ -27,20 +26,12 @@ export function OtpFlow({ otpPath, sentMessage, submitLabel, onComplete, fields 
   const tf = useTranslations('fields');
   const [phone, setPhone] = useState('');
   const [codeSent, setCodeSent] = useState(false);
-  const [wait, setWait] = useState(0);
   const { submit, pending, message, invalid } = useSubmit();
-
-  useEffect(() => {
-    if (wait === 0) return;
-    const timer = setTimeout(() => setWait(wait - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [wait]);
 
   const sendCode = (to: string) =>
     submit(async () => {
       await apiSend('POST', otpPath, { phone: to });
       setCodeSent(true);
-      setWait(RESEND_SECONDS);
     });
 
   function onSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -62,21 +53,14 @@ export function OtpFlow({ otpPath, sentMessage, submitLabel, onComplete, fields 
               {t('changePhone')}
             </button>
           </div>
-          <Field key="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus required label={t('code')} error={invalid('code') && tf('code')} className="tracking-[0.3em]" />
+          <CodeField invalid={invalid('code')} />
           {fields(invalid)}
         </>
       )}
       <Button type="submit" pending={pending}>
         {codeSent ? submitLabel : t('sendCode')}
       </Button>
-      {codeSent &&
-        (wait > 0 ? (
-          <p className="text-sm text-muted">{t('resendIn', { seconds: wait })}</p>
-        ) : (
-          <button type="button" disabled={pending} onClick={() => void sendCode(phone)} className={`${linkClass} justify-self-start`}>
-            {t('resend')}
-          </button>
-        ))}
+      {codeSent && <ResendCode pending={pending} send={() => sendCode(phone)} />}
     </form>
   );
 }

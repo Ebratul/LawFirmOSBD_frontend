@@ -37,7 +37,7 @@ export function NameForm({ path, label, value, autoComplete }: NameFormProps) {
     <form onSubmit={onSubmit} noValidate className="grid gap-4">
       {message && <Notice tone="danger">{message}</Notice>}
       {saved && <Notice tone="success">{t('saved')}</Notice>}
-      <Field name="name" defaultValue={value} autoComplete={autoComplete} required label={label} error={invalid('name') && tf('name')} onChange={() => setSaved(false)} />
+      <Field name="name" defaultValue={value} autoComplete={autoComplete} required label={label} error={invalid('name') && tf(path === '/firm' ? 'firmName' : 'name')} onChange={() => setSaved(false)} />
       <Button type="submit" variant="secondary" pending={pending} className="justify-self-start">
         {t('save')}
       </Button>

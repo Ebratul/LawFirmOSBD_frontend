@@ -23,7 +23,8 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 6. Never fill a screen with sample data. Show real data, or say there is none yet.
 7. A status always has an icon and words.
 8. `features` from `/auth/me` decides which menu entries show a lock. Give each business entry its `feature` in `nav-items.ts`.
-9. The admin area never shows case, client or document data.
+9. Pages run only our own scripts and send data only to us and the file storage. The policy is in `src/proxy.ts`. Never add an inline script or an outside script, picture or font.
+10. The admin area never shows case, client or document data.
 
 ## Structure
 
