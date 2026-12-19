@@ -105,7 +105,8 @@
     "inviteButton": "Join",
     "inviteInvalidTitle": "This invitation no longer works",
     "inviteInvalidText": "It has expired, was cancelled, or was already used. Ask the head of chamber for a new one.",
-    "loginCodeSent": "This device is new. Enter the 6-digit code sent to {phone}."
+    "loginCodeSent": "This device is new. Enter the 6-digit code sent to {phone}.",
+    "acceptTerms": "By opening an account you accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>."
   },
   "fields": {
     "phone": "Enter a valid mobile number, for example 01712-345678",
@@ -1011,5 +1012,101 @@
     "search": "Text of the note, client or mobile",
     "listEmpty": "There are no notes yet. Write one on the page of a client or case.",
     "noMatch": "No note matches this search."
+  },
+  "legal": {
+    "draft": "This is a draft. It does not apply until a lawyer has approved it.",
+    "since": "In force from {date}",
+    "operator": "name of the owner or company",
+    "address": "address",
+    "phone": "phone number",
+    "country": "country of the server"
+  },
+  "landing": {
+    "metaTitle": "LawFirmOSBD: the case diary for lawyers and chambers",
+    "metaText": "Court dates, clients, documents, fees and receipts in one place. Clients get an SMS the day before a hearing. For lawyers and chambers in Bangladesh.",
+    "navLabel": "Site menu",
+    "navWork": "What it does",
+    "navSafety": "Safety",
+    "navPrice": "Price",
+    "footerLabel": "Contact and policies",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "title": "Your chamber’s case diary, on everyone’s phone",
+    "lead": "Keep dates, clients, papers and fees in one place. The day before a hearing, the client gets an SMS by itself.",
+    "start": "Open an account",
+    "startNote": "Free for 14 days. No card needed.",
+    "example": {
+      "label": "Example",
+      "tomorrow": "Court tomorrow",
+      "firstCourt": "2nd Joint District Judge Court",
+      "firstPurpose": "Taking evidence",
+      "secondCourt": "Chief Judicial Magistrate Court",
+      "secondPurpose": "Bail hearing",
+      "thirdCourt": "High Court Division",
+      "thirdPurpose": "Rule hearing",
+      "smsLabel": "The client in the first case gets this SMS the day before"
+    },
+    "dayTitle": "How your day will go",
+    "morningTitle": "In the morning",
+    "morningText": "See on your phone which case is in which court today.",
+    "courtTitle": "At court",
+    "courtText": "Write the result and the next date together. Keep a photo of the order too.",
+    "eveningTitle": "In the chamber",
+    "eveningText": "Take a fee and give a receipt. You see at once who still owes what.",
+    "nightTitle": "The day before a hearing",
+    "nightText": "With SMS switched on, the client gets one by itself. Anyone it did not reach is shown in red, so you can call.",
+    "modulesTitle": "What you get",
+    "modules": {
+      "clients": "Phone, address, cases and payments on one page.",
+      "cases": "Number, court, parties, sections of law and who is responsible.",
+      "hearings": "An open case without a next date is shown in red.",
+      "documents": "Plaints, orders and deeds, sorted by case.",
+      "tasks": "Who does what, and by when.",
+      "calendar": "Hearings, appointments and tasks in one calendar.",
+      "communication": "Ready-made SMS, and notes of calls and meetings.",
+      "fees": "Payments in parts, what is still due, and printed receipts.",
+      "reports": "The month’s cases, hearings and money received."
+    },
+    "safetyTitle": "What clients tell you stays private",
+    "safetyText": "Clients trust you with their papers. This was built to keep that trust.",
+    "safety": {
+      "separateTitle": "Other chambers cannot see it",
+      "separateText": "Each chamber’s information is kept apart in two layers.",
+      "adminTitle": "No cases on our admin pages",
+      "adminText": "We see a chamber’s name, plan and use. Clients and cases are not shown there.",
+      "loginTitle": "A password alone is not enough",
+      "loginText": "When the head of chamber logs in on a new device, an SMS code is needed.",
+      "receiptTitle": "Receipts cannot be changed",
+      "receiptText": "A mistake is cancelled with a reason. Both stay in the accounts.",
+      "backupTitle": "A backup every 6 hours",
+      "backupText": "Encrypted and kept in a separate place.",
+      "phoneTitle": "Lost a phone? Log it out from afar",
+      "phoneText": "See which devices are logged in, and end any of them."
+    },
+    "priceTitle": "Price",
+    "priceText": "First use it free for {days, number} days. If you like it, pay month by month. Nothing is charged automatically.",
+    "trialName": "Trial",
+    "trialPrice": "{days, number} days free",
+    "allWork": "Everything listed above",
+    "members": "Up to {count, number} members",
+    "storage": "{size} for files",
+    "sms": "{count, number} SMS a month",
+    "noPriceTitle": "Monthly plans",
+    "noPriceText": "The prices of the monthly plans will be shown here soon. You can start a trial now.",
+    "questionsTitle": "What people often ask",
+    "questions": {
+      "clerk": "Can clerks and juniors see everything?",
+      "trialEnd": "What happens to my information when the trial or plan ends?",
+      "leave": "Can I have my information if I stop?",
+      "smart": "Do I need a computer?",
+      "reminder": "With the SMS, can I stop checking the cause list?"
+    },
+    "answers": {
+      "clerk": "They see cases and dates, and can take money and give a receipt. They do not see the chamber’s total income.",
+      "trialEnd": "You can read everything as before, but not add anything new. With a plan, everything works again.",
+      "leave": "Yes. If the head of chamber asks in writing, we give a copy within 30 days. If you ask us to delete it, we do.",
+      "smart": "No. Everything works in the browser of your phone. There is nothing to install.",
+      "reminder": "No. The court’s order and cause list are what counts. An SMS can also be late because of the network."
+    }
   }
 }

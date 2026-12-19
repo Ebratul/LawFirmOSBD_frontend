@@ -9,6 +9,7 @@ import { apiSend } from '@/lib/api-client';
 import { text } from '@/lib/format';
 import { reloadTo } from '@/lib/navigation';
 import { useSubmit } from '@/lib/use-submit';
+import { AcceptTerms } from './accept-terms';
 
 export function InviteForm({ token, hasAccount }: { token: string; hasAccount: boolean }) {
   const t = useTranslations('auth');
@@ -40,6 +41,7 @@ export function InviteForm({ token, hasAccount }: { token: string; hasAccount: b
         <>
           <Field name="name" autoComplete="name" required label={t('name')} error={invalid('name') && tf('name')} />
           <PasswordField name="password" autoComplete="new-password" required label={t('password')} hint={t('passwordHint')} error={invalid('password') && tf('password')} />
+          <AcceptTerms />
         </>
       )}
       <Button type="submit" pending={pending}>

@@ -16,7 +16,7 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 ## Rules
 
 1. Read `DESIGN.md` before writing interface code. Only green, red, gold and white, with their listed tints. Tailwind's other colours are switched off.
-2. All visible text goes in **both** `messages/bn.json` and `messages/en.json`. Bangla is the default.
+2. All visible text goes in **both** `messages/bn.json` and `messages/en.json`. Bangla is the default. Only the long legal texts are elsewhere, in `content/`, so that they are not sent with every page.
 3. Read data in server components with `apiGet`, or `adminGet` in the admin area. Change data from the browser with `apiSend` and `useSubmit`, then call `router.refresh()`.
 4. Use `reloadTo` when the signed-in person or firm changes, so no cached data remains.
 5. Hiding a button is for convenience. The API enforces every permission.
@@ -31,6 +31,8 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 | Folder | Contents |
 |---|---|
 | `src/app/(auth)` | Login, sign-up, password change, invitation |
+| `src/app/(public)` | Landing page, privacy policy, terms. For visitors, so they must work while the API is down |
+| `content` | The legal texts in both languages, with the same sections. `{operator}` and similar come from the settings in `src/lib/site.ts` |
 | `src/app/(app)` | Pages for signed-in people, with the sidebar |
 | `src/app/(admin)`, `src/app/(admin-login)` | Super Admin panel at `/admin`, with its own login and cookie |
 | `src/features/<name>` | Parts used by one feature |
@@ -39,6 +41,8 @@ Next.js App Router interface for LawFirmOSBD, practice management for Bangladesh
 | `src/i18n`, `messages` | Language setup and text |
 
 A menu entry that is not built yet is listed in `UPCOMING` in `src/features/shell/nav-items.ts`. To build one, create `src/app/(app)/<name>/page.tsx`, remove it from that list, and start the page with `lockedSection('<name>')`.
+
+The landing page promises only what exists, and shows prices only from the API. When a module or a rule changes, check its text in `landing` and in `content/`.
 
 ## Shared parts for court work
 

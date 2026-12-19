@@ -199,6 +199,13 @@ export interface AdminFirm {
   entitlements: Entitlements;
 }
 
+/** What visitors see before signing up. */
+export interface Offer {
+  trial: { days: number; features: { key: FeatureKey; limit: number | null }[] };
+  graceDays: number;
+  plans: { name: string; monthlyPricePoisha: number; features: { key: FeatureKey; limit: number | null }[] }[];
+}
+
 export interface Plan {
   id: string;
   name: string;

@@ -1,0 +1,36 @@
+{
+  "title": "Terms of use",
+  "intro": "By opening an account you accept these terms.",
+  "sections": [
+    { "title": "Who the agreement is between", "text": ["This agreement is between {operator} ({address}) and the chamber that opened an account. Whoever opens the account confirms that they may agree on the chamber's behalf."] },
+    { "title": "Your account", "list": ["Give your correct name and your own mobile number.", "Never share your password or SMS codes.", "When somebody leaves the chamber, end their access.", "If you lose your phone or SIM, or think that somebody else got in, quickly call {phone}."] },
+    { "title": "Trial", "text": ["A new chamber can use the service free of charge for 14 days. Nothing is charged automatically when the trial ends."] },
+    { "title": "Price and payment", "list": [
+      "Prices are on the website. Each month is paid in advance.",
+      "Send the money to the bKash or Nagad number that we give you. Your subscription is extended when it arrives.",
+      "After the end date everything works for 7 more days. Then you can read your information, but not add anything new.",
+      "We announce a higher price at least 30 days before.",
+      "Money for a month that has started is not returned. If we end the service, we return the money for the remaining days."
+    ] },
+    { "title": "Your information is yours", "text": ["The chamber owns what it enters or uploads. We use it only as far as running the service requires. Details are in the privacy policy."] },
+    { "title": "The chamber's duties to its clients", "list": ["The chamber makes sure that it has the consent or other legal basis needed to keep clients' information and send them SMS.", "The chamber is responsible for the text of SMS sent in its name.", "The chamber is responsible for following the Bar Council's rules and keeping clients' secrets."] },
+    { "title": "Always check court dates yourself", "text": [
+      "LawFirmOSBD is a helping diary. The court's order, cause list and record are what counts. The dates here do not come from the court; people in the chamber enter them.",
+      "An SMS can be late or never arrive, because of the mobile network or the SMS company. Do not rely on SMS alone."
+    ] },
+    { "title": "This is not legal advice", "text": ["We provide software. We are not a law firm and give no advice on any case."] },
+    { "title": "Receipts and tax", "text": ["What a receipt must show, revenue stamps, VAT and income tax are the chamber's responsibility."] },
+    { "title": "What is not allowed", "list": ["Trying to reach another chamber's information.", "Uploading viruses or disturbing the service.", "Sending SMS for advertising, fraud or harassment.", "Unlawful use, or selling the service to others."] },
+    { "title": "Interruptions and backups", "text": ["We try to keep the service running at all times, but it may stop for a while for maintenance or because of a fault. A backup is made every 6 hours, so after a serious accident the last 6 hours of work may be lost. Keep the originals of important papers yourself."] },
+    { "title": "Limit of liability", "text": ["As far as the law allows, our total liability for any loss is not more than what the chamber paid us in the 3 months before. This does not reduce any liability that the law does not let us reduce."] },
+    { "title": "Ending the agreement", "list": [
+      "You can stop using the service at any time.",
+      "If we end the service, we tell you at least 30 days before.",
+      "For a serious breach of these terms we can close an account at once. We give the reason.",
+      "If the head of chamber asks in writing, we provide a copy of the chamber's information within 30 days."
+    ] },
+    { "title": "Law and disputes", "text": ["The law of Bangladesh applies. We first try to settle a dispute by talking. If that fails, the competent court in Dhaka decides."] },
+    { "title": "When these terms change", "text": ["For an important change we write it on this page at least 15 days before, and send an SMS to the head of chamber. If you do not agree, you can stop using the service and ask for a copy of your information."] },
+    { "title": "Contact", "text": ["{operator}, {address}. Phone: {phone}."] }
+  ]
+}

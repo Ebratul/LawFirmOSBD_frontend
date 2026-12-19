@@ -47,6 +47,16 @@ export async function apiLookup<T>(path: string, body: object): Promise<T | unde
   return (await res.json()).data;
 }
 
+/** Open to visitors. A page for visitors must work while the API is down, so this gives null instead of failing. */
+export async function publicGet<T>(path: string): Promise<T | null> {
+  try {
+    const res = await request(path);
+    return res.ok ? (await res.json()).data : null;
+  } catch {
+    return null;
+  }
+}
+
 export const getMe = cache(async (): Promise<Me> => (await apiGet<Me>('/auth/me')).data);
 
 export const getAdmin = cache(async (): Promise<Admin> => (await adminGet<Admin>('/auth/me')).data);

@@ -1,0 +1,54 @@
+{
+  "title": "Privacy policy",
+  "intro": "What information we keep, why we keep it, who can see it, and what rights you have.",
+  "sections": [
+    { "title": "Who we are", "text": ["LawFirmOSBD is run by {operator}. Address: {address}. Phone: {phone}. Here \"we\" means {operator}, and \"the chamber\" means the lawyer, chamber or law firm that opened an account."] },
+    { "title": "Who is responsible for what", "text": ["We are responsible for the information about your account.", "Information about clients and cases belongs to the chamber. The chamber decides what to keep and why. We only store it on the chamber's behalf, and use it for nothing but the chamber's work."] },
+    { "title": "What we keep", "list": [
+      "Account: your name, mobile number, chamber's name and role. Your password is stored in a form that even we cannot read.",
+      "Login: which browser, and when. Your internet address (IP) is remembered for a short time, to stop repeated wrong attempts.",
+      "Activity: who in the chamber changed what, and when.",
+      "Subscription: plan, end date, and notes of payments received.",
+      "What the chamber enters: clients' names, phones and addresses, cases, hearings, documents, fees, receipts, notes and the SMS sent."
+    ] },
+    { "title": "Sensitive information", "text": ["Case papers can contain criminal accusations, or facts about health or religion. The law calls these sensitive, because people can be harmed more if they become known. The chamber makes sure that it has the client's consent or another legal basis."] },
+    { "title": "Why we keep it", "list": ["To run the account and the service.", "To keep logins safe.", "To send SMS to clients when the chamber tells us to.", "To keep the subscription accounts and to help you."] },
+    { "title": "What we do not do", "list": ["We do not sell information.", "We show no advertisements and follow nobody for advertising.", "We do not train AI with information about clients or cases."] },
+    { "title": "Who can see it", "list": [
+      "Members of the chamber, each according to their role. No other chamber can.",
+      "Our admin pages show the chamber's name, its head's name and phone, the plan and the amount of use. They do not show clients, cases or documents.",
+      "People who look after the server are technically able to open the database. They will not look at a chamber's information, except to fix a problem with the chamber's permission or when the law requires it.",
+      "On a lawful order from a court or an authority we hand over only what we must. Unless the law forbids it, we tell the chamber first."
+    ] },
+    { "title": "Who helps us", "list": [
+      "A server company: the database and the website run on a server in {country}.",
+      "Cloudflare: keeps uploaded files and the encrypted backups.",
+      "An SMS company: receives the phone number and the text of each SMS."
+    ] },
+    { "title": "Keeping information outside Bangladesh", "text": ["Uploaded files and backups may be kept outside Bangladesh. The country of the server is named above. This is needed to provide the service. Please consider it before you open an account, and where needed tell your client and ask for consent."] },
+    { "title": "How long we keep it", "list": [
+      "SMS codes: about a day.",
+      "Login records: about 30 days after the login runs out.",
+      "Known devices: 90 days.",
+      "The chamber's information: as long as the account exists. We do not delete it by ourselves when the subscription ends.",
+      "When the head of chamber asks in writing for deletion: we delete within 30 days. Backup copies disappear about 35 days after that. If the law obliges us to keep something, we keep only that and tell you."
+    ] },
+    { "title": "How we protect it", "list": [
+      "All traffic is encrypted (HTTPS).",
+      "One chamber's information is separated from another's in two layers.",
+      "When the head of chamber logs in on a new device, an SMS code is needed besides the password.",
+      "Files are stored privately. A link that opens one stops working after a short time.",
+      "Encrypted backups are made several times a day."
+    ], "text": ["Still, nothing is completely safe. Never share your password. If you lose your phone or SIM, tell us quickly."] },
+    { "title": "Your rights", "text": [
+      "Under the Personal Data Protection Act, 2026 you can see your information, get a copy and have mistakes corrected. Under the conditions of the Act you can also withdraw consent and ask for deletion.",
+      "Write to us: {operator}, {address}, or {phone}. We check who you are and answer within 30 days.",
+      "If you are a chamber's client, ask that chamber first, because the information is theirs. If you tell us, we pass it on to them.",
+      "If the answer does not satisfy you, you can complain to the National Data Management Authority as the law provides."
+    ] },
+    { "title": "If information leaks", "text": ["If we learn that a chamber's information has leaked, we tell the head of chamber without delay: what happened, which information, and what to do. We also inform the Authority as the law requires."] },
+    { "title": "Cookies", "text": ["We use three kinds of cookies: login, known device and language. The site needs them. There are no cookies for advertising or tracking."] },
+    { "title": "People under 18", "text": ["You must be 18 to open an account. If a client is younger, the chamber is responsible for getting the guardian's consent."] },
+    { "title": "When this policy changes", "text": ["For an important change we write it on this page at least 15 days before, and send an SMS to the head of chamber."] }
+  ]
+}
