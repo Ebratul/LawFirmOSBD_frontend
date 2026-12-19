@@ -26,14 +26,16 @@ interface Props {
 
 export default async function FeesPage({ searchParams }: Props) {
   const me = await getMe();
-  if (!allows(me, 'fee:read')) redirect('/dashboard');
+  if (!allows(me, 'payment:receive')) redirect('/dashboard');
   const locked = await lockedSection('fees');
   if (locked) return locked;
 
   const params = await searchParams;
   const page = pageNumber(params.page);
   const search = String(params.search ?? '').trim().slice(0, 100);
-  const showPayments = params.view === 'payments';
+  // A person who does not keep the accounts sees only the money they took. The API makes sure of it.
+  const keepsAccounts = allows(me, 'fee:read');
+  const showPayments = !keepsAccounts || params.view === 'payments';
   const from = showPayments && isDay(params.from) ? params.from : '';
   // Two dates the wrong way round would find nothing, so the second is left out.
   const to = showPayments && isDay(params.to) && params.to >= from ? params.to : '';
@@ -48,15 +50,19 @@ export default async function FeesPage({ searchParams }: Props) {
   const tc = await getTranslations('common');
   return (
     <>
-      <PageHeader title={t('title')} description={t('description')} />
-      <MoneyStats />
-      <TabLinks
-        label={t('viewLabel')}
-        tabs={[
-          { href: '/fees', label: t('viewDues'), current: !showPayments },
-          { href: '/fees?view=payments', label: t('viewPayments'), current: showPayments },
-        ]}
-      />
+      <PageHeader title={t('title')} description={keepsAccounts ? t('description') : t('myDescription')} />
+      {keepsAccounts && (
+        <>
+          <MoneyStats />
+          <TabLinks
+            label={t('viewLabel')}
+            tabs={[
+              { href: '/fees', label: t('viewDues'), current: !showPayments },
+              { href: '/fees?view=payments', label: t('viewPayments'), current: showPayments },
+            ]}
+          />
+        </>
+      )}
       <Card>
         {/* The key empties the fields when the other list is opened. */}
         <form key={params.view} className={`grid gap-4 ${showPayments ? 'items-start sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_180px_180px_auto]' : 'items-end sm:grid-cols-[minmax(0,1fr)_auto]'}`}>
@@ -74,8 +80,8 @@ export default async function FeesPage({ searchParams }: Props) {
           </button>
         </form>
       </Card>
-      <Card>
-        {total === 0 && <p className="text-muted">{search || from || to ? t('noMatch') : showPayments ? t('paymentsEmpty') : t('duesEmpty')}</p>}
+      <Card title={keepsAccounts ? undefined : t('myPayments')}>
+        {total === 0 && <p className="text-muted">{search || from || to ? t('noMatch') : !keepsAccounts ? t('myEmpty') : showPayments ? t('paymentsEmpty') : t('duesEmpty')}</p>}
         {dues && <DueList dues={dues.data} canWrite={allows(me, 'fee:write')} />}
         {payments && <PaymentList payments={payments.data} />}
       </Card>

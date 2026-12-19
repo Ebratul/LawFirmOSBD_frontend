@@ -94,6 +94,10 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('payment_received', { number: localDigits(metadata.receipt ?? '', locale) });
       case 'payment.cancelled':
         return t('payment_cancelled', { number: localDigits(metadata.receipt ?? '', locale) });
+      case 'reminders.on':
+        return t('reminders_on');
+      case 'reminders.off':
+        return t('reminders_off');
     }
   }
 

@@ -10,10 +10,17 @@ import { Field, SelectField } from '@/components/field';
 import { FormDialog } from '@/components/form-dialog';
 import { apiSend } from '@/lib/api-client';
 import { TAKA, dhakaDay, text } from '@/lib/format';
-import { PAYMENT_METHODS, type Due } from '@/lib/types';
+import { PAYMENT_METHODS } from '@/lib/types';
 import { AmountField, readAmount } from './amount-field';
 
-function ReceiveDialog({ due, onClose }: { due: Due; onClose: () => void }) {
+/** Enough to take money: whose account, and what is left to pay. */
+interface Payable {
+  case: { id: string } | null;
+  client: { id: string; name: string };
+  duePoisha: number;
+}
+
+function ReceiveDialog({ due, onClose }: { due: Payable; onClose: () => void }) {
   const t = useTranslations('fees');
   const tc = useTranslations('common');
   const tm = useTranslations('paymentMethods');
@@ -59,7 +66,7 @@ function ReceiveDialog({ due, onClose }: { due: Due; onClose: () => void }) {
   );
 }
 
-export function ReceiveButton({ due }: { due: Due }) {
+export function ReceiveButton({ due }: { due: Payable }) {
   const t = useTranslations('fees');
   const [open, setOpen] = useState(false);
   return (

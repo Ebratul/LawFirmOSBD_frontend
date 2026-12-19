@@ -8,20 +8,59 @@ import { TAKA } from '@/lib/format';
 import type { Due, Fee, FeeTotals, Payment } from '@/lib/types';
 import { AddFeeButton, type AccountLink } from './fee-dialog';
 import { DueList, FeeList, PaymentList } from './fee-lists';
+import { ReceiveButton } from './payment-dialogs';
 
 const LIMIT = 50;
 
-type FeesCardProps = AccountLink & {
+interface FeesCardProps {
+  client: { id: string; name: string };
+  /** Left out on the page of the client. */
+  caseId?: string;
   /** Off for an archived client. Money that is still due can be received. */
   canAdd?: boolean;
-};
+}
 
-/** Fees, dues and receipts of one case, or of one client with all their cases. Nothing for a person who may not see money. */
-export async function FeesCard({ canAdd = true, ...account }: FeesCardProps) {
+/** For a person who takes money at court but does not keep the accounts: what is due here, and their own receipts. */
+async function ReceiveCard({ client, caseId }: FeesCardProps) {
+  const of = caseId ? `caseId=${caseId}` : `clientId=${client.id}`;
+  const [{ data: due }, payments] = await Promise.all([
+    apiGet<{ duePoisha: number }>(`/fees/due?${of}`),
+    apiGet<Payment[]>(`/fee-payments?${of}&limit=${LIMIT}`),
+  ]);
+  const t = await getTranslations('fees');
+  const format = await getFormatter();
+  // A client page is mostly about cases, so it stays quiet when there is nothing to take.
+  if (!caseId && due.duePoisha === 0 && payments.data.length === 0) return null;
+  return (
+    <Card title={t('title')}>
+      {due.duePoisha > 0 ? (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-lg font-semibold text-red">
+            <span className="text-base font-medium">{caseId ? t('due') : t('dueNoCase')}</span> {format.number(due.duePoisha / 100, TAKA)}
+          </p>
+          <ReceiveButton due={{ case: caseId ? { id: caseId } : null, client, duePoisha: due.duePoisha }} />
+        </div>
+      ) : (
+        <p className="text-muted">{t('nothingDue')}</p>
+      )}
+      {payments.data.length > 0 && (
+        <div className="mt-4 border-t border-line pt-4">
+          <h3 className="mb-3 font-semibold">{t('myPayments')}</h3>
+          <PaymentList payments={payments.data} showOwner={!caseId} />
+        </div>
+      )}
+    </Card>
+  );
+}
+
+/** Fees, dues and receipts of one case, or of one client with all their cases. Others see only what they need to take money. */
+export async function FeesCard({ client, caseId, canAdd = true }: FeesCardProps) {
   const me = await getMe();
-  if (!me.features.includes('FEES') || !allows(me, 'fee:read')) return null;
-  const of = account.caseId ? `caseId=${account.caseId}` : `clientId=${account.clientId}`;
-  const showOwner = !account.caseId;
+  if (!me.features.includes('FEES') || !allows(me, 'payment:receive')) return null;
+  if (!allows(me, 'fee:read')) return <ReceiveCard client={client} caseId={caseId} />;
+  const account: AccountLink = caseId ? { caseId } : { clientId: client.id };
+  const of = caseId ? `caseId=${caseId}` : `clientId=${client.id}`;
+  const showOwner = !caseId;
   const [totals, { data: dues }, { data: fees }, payments] = await Promise.all([
     // One case is one account, so its line in the dues says the same.
     showOwner ? apiGet<FeeTotals>(`/fees/totals?${of}`) : undefined,

@@ -272,7 +272,9 @@
     "fee_updated": "changed a fee.",
     "fee_cancelled": "cancelled a fee.",
     "payment_received": "received a payment, receipt {number}.",
-    "payment_cancelled": "cancelled the payment of receipt {number}."
+    "payment_cancelled": "cancelled the payment of receipt {number}.",
+    "reminders_on": "turned on hearing SMS to clients.",
+    "reminders_off": "turned off hearing SMS to clients."
   },
   "upcoming": {
     "title": "This part is being built",
@@ -453,7 +455,11 @@
     "addCase": "New case",
     "archive": "Archive",
     "archiveText": "{name} will leave the list. Nothing is deleted, and you can restore them later.",
-    "restore": "Restore"
+    "restore": "Restore",
+    "smsAllowed": "Gets an SMS the day before a hearing",
+    "smsAllowedHint": "Untick this if other people see the phone.",
+    "sms": "SMS",
+    "smsRefused": "Hearing SMS is off"
   },
   "cases": {
     "title": "Cases",
@@ -841,7 +847,12 @@
     "badReason": "Write the reason",
     "cancelledNotice": "This receipt is cancelled. Reason: {reason}",
     "cancelledBy": "Cancelled by {name} on {date}",
-    "searchHint": "To find a case, add the year to its number, such as 123/2026"
+    "searchHint": "To find a case, add the year to its number, such as 123/2026",
+    "myPayments": "Money I received",
+    "myDescription": "Receipts for the money you took. To take money, open the case.",
+    "myEmpty": "You have not received any money yet.",
+    "nothingDue": "Nothing is due.",
+    "dueNoCase": "Due without a case"
   },
   "paymentMethods": {
     "CASH": "Cash",
@@ -850,5 +861,34 @@
     "BANK": "Bank transfer",
     "CHEQUE": "Cheque",
     "OTHER": "Other"
+  },
+  "reminders": {
+    "title": "Communication",
+    "description": "Clients get an SMS by themselves the day before a hearing.",
+    "switch": "Send hearing SMS to clients",
+    "when": "Sent the day before, between 10 am and 9 pm.",
+    "ownerOnly": "Only the head of chamber can turn this on or off.",
+    "sample": "What the client gets",
+    "privacy": "The SMS never names the other side or the subject of the hearing.",
+    "usage": "SMS this month",
+    "usageValue": "{used, number} of {limit, number} used",
+    "usageNoLimit": "{used, number} used",
+    "parts": "Phone companies count a long Bangla SMS as more than one. The one above counts as {count, number}.",
+    "limitReached": "The SMS for this month are used up, or nearly. Call the remaining clients.",
+    "smsLocked": "Your plan has no SMS, so nothing will be sent.",
+    "viewLabel": "SMS lists",
+    "viewTomorrow": "Hearings tomorrow",
+    "viewSent": "Sent SMS",
+    "tomorrowEmpty": "There are no hearings tomorrow.",
+    "sentEmpty": "No SMS has been sent yet.",
+    "WAITING": "SMS will go",
+    "SENDING": "Sending",
+    "SENT": "SMS sent",
+    "FAILED": "Not sent, please call",
+    "UNKNOWN": "May not have arrived, please call",
+    "OFF": "SMS is off",
+    "NO_PHONE": "No mobile number",
+    "NOT_ALLOWED": "Does not want SMS",
+    "TOO_LATE": "Too late today, please call"
   }
 }

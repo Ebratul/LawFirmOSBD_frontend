@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Prints without the menu and buttons: they have `print:hidden`. */
 export default async function ReceiptPage({ params }: { params: Promise<{ paymentId: string }> }) {
   const me = await getMe();
-  if (!allows(me, 'fee:read')) redirect('/dashboard');
+  if (!allows(me, 'payment:receive')) redirect('/dashboard');
   const locked = await lockedSection('fees');
   if (locked) return locked;
 
@@ -36,7 +36,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ paymen
     <>
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link href="/fees?view=payments" className={linkClass}>
-          {t('back')}
+          {allows(me, 'fee:read') ? t('back') : t('myPayments')}
         </Link>
         <div className="flex flex-wrap gap-3">
           {!data.cancelled && allows(me, 'fee:write') && <CancelPaymentButton paymentId={data.id} />}

@@ -134,7 +134,7 @@ export default async function CasePage({ params, searchParams }: Props) {
               </div>
             )}
           </Card>
-          <FeesCard caseId={data.id} />
+          <FeesCard caseId={data.id} client={{ id: data.client.id, name: data.client.name }} />
           {!diary && <DocumentsCard caseId={data.id} />}
           <CaseTasksCard caseId={data.id} />
           <AppointmentsCard caseId={data.id} />

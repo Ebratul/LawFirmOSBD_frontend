@@ -49,6 +49,7 @@ export default async function ClientPage({ params, searchParams }: Props) {
         <DetailList
           items={[
             [t('phone'), client.phone && <PhoneLink phone={client.phone} text={formatPhone(client.phone)} />],
+            [t('sms'), client.phone && !client.smsAllowed && t('smsRefused')],
             [t('contactName'), client.contactName],
             [t('address'), client.address],
             [t('note'), client.note],
@@ -79,7 +80,7 @@ export default async function ClientPage({ params, searchParams }: Props) {
           <CaseList cases={cases.data} today={dhakaDay(new Date())} />
         </Card>
       )}
-      <FeesCard clientId={client.id} canAdd={!client.archivedAt} />
+      <FeesCard client={{ id: client.id, name: client.name }} canAdd={!client.archivedAt} />
       <DocumentsCard clientId={client.id} canAdd={!client.archivedAt} />
       {cases && <Pagination path={`/clients/${client.id}`} page={page} pages={Math.ceil((cases.meta?.total ?? 0) / LIMIT)} />}
     </>

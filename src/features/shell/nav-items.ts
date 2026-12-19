@@ -20,7 +20,7 @@ export const SECTIONS = {
 export type Section = keyof typeof SECTIONS;
 
 /** Sections that are not built yet. */
-export const UPCOMING: readonly Section[] = ['communication', 'reports', 'ai'];
+export const UPCOMING: readonly Section[] = ['reports', 'ai'];
 
 type ItemKey =
   | Section
@@ -52,12 +52,12 @@ const APP_NAV: NavGroup[] = [
   },
   {
     group: 'dailyGroup',
-    items: [section('tasks', ListChecks), section('calendar', CalendarDays), section('communication', MessagesSquare)],
+    items: [section('tasks', ListChecks), section('calendar', CalendarDays), { ...section('communication', MessagesSquare), permission: 'sms:read' }],
   },
   {
     group: 'firmGroup',
     items: [
-      { ...section('fees', Wallet), permission: 'fee:read' },
+      { ...section('fees', Wallet), permission: 'payment:receive' },
       { key: 'team', href: '/team', icon: UserCog },
       section('reports', ChartColumn),
       section('ai', Sparkles),

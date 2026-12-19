@@ -37,6 +37,7 @@ function ClientDialog({ client, nextPath = '/clients/', onClose }: ClientDialogP
       contactName: text(form, 'contactName'),
       address: text(form, 'address'),
       note: text(form, 'note'),
+      smsAllowed: form.has('smsAllowed'),
     };
     await submit(async () => {
       if (client) {
@@ -56,6 +57,13 @@ function ClientDialog({ client, nextPath = '/clients/', onClose }: ClientDialogP
         {message && <Notice tone="danger">{message}</Notice>}
         <Field name="name" maxLength={150} autoComplete="off" required defaultValue={client?.name} label={t('name')} error={invalid('name') && tf('name')} />
         <Field name="phone" type="tel" autoComplete="off" defaultValue={client?.phone ? formatPhone(client.phone) : ''} label={tc('optional', { label: t('phone') })} error={invalid('phone') && tf('phone')} />
+        <label className="flex min-h-11 cursor-pointer items-start gap-3">
+          <input type="checkbox" name="smsAllowed" defaultChecked={client?.smsAllowed ?? true} className="mt-0.5 size-5 shrink-0 accent-green" />
+          <span>
+            {t('smsAllowed')}
+            <span className="block text-sm text-muted">{t('smsAllowedHint')}</span>
+          </span>
+        </label>
         <SelectField name="type" defaultValue={client?.type} label={t('type')}>
           <option value="INDIVIDUAL">{t('INDIVIDUAL')}</option>
           <option value="ORGANIZATION">{t('ORGANIZATION')}</option>

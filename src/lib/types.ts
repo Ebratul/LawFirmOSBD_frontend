@@ -21,7 +21,9 @@ export type Permission =
   | 'document:read'
   | 'document:write'
   | 'fee:read'
-  | 'fee:write';
+  | 'fee:write'
+  | 'sms:read'
+  | 'payment:receive';
 
 export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'GRACE' | 'EXPIRED';
 
@@ -128,7 +130,9 @@ export type ActivityAction =
   | 'fee.updated'
   | 'fee.cancelled'
   | 'payment.received'
-  | 'payment.cancelled';
+  | 'payment.cancelled'
+  | 'reminders.on'
+  | 'reminders.off';
 
 export interface Activity {
   id: string;
@@ -232,6 +236,8 @@ export interface Client {
   phone: string | null;
   contactName: string | null;
   address: string | null;
+  /** The client gets an SMS the day before a hearing. */
+  smsAllowed: boolean;
   note: string | null;
   archivedAt: string | null;
 }
@@ -388,4 +394,32 @@ export interface Payment extends Account {
   payerName: string;
   receivedBy: Person | null;
   cancelled: { reason: string; at: string; by: Person | null } | null;
+}
+
+export interface ReminderSettings {
+  enabled: boolean;
+  sms: { enabled: boolean; used: number; limit: number | null };
+  /** What a client will read, with a made-up case. */
+  sample: string;
+  /** How much of the monthly limit one such message takes. */
+  sampleParts: number;
+}
+
+export type SmsStatus = 'SENDING' | 'SENT' | 'FAILED' | 'UNKNOWN';
+
+/** A hearing of tomorrow. */
+export interface Reminder {
+  id: string;
+  state: SmsStatus | 'WAITING' | 'OFF' | 'NO_PHONE' | 'NOT_ALLOWED' | 'TOO_LATE';
+  case: CaseSummary & { client: { phone: string | null } };
+}
+
+export interface SmsMessage {
+  id: string;
+  phone: string;
+  text: string;
+  status: SmsStatus;
+  createdAt: string;
+  hearingDate: string;
+  case: CaseSummary;
 }
