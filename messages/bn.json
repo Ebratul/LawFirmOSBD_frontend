@@ -23,7 +23,8 @@
     "today": "আজ",
     "choose": "বেছে নিন",
     "call": "ফোন",
-    "no": "না"
+    "no": "না",
+    "print": "প্রিন্ট বা PDF"
   },
   "nav": {
     "label": "প্রধান মেনু",
@@ -838,7 +839,6 @@
     "dueAfter": "এই জমার পরে বাকি",
     "receivedBy": "গ্রহণকারী",
     "signature": "স্বাক্ষর",
-    "print": "প্রিন্ট বা PDF",
     "back": "ফি ও পেমেন্ট",
     "cancelPayment": "জমা বাতিল করুন",
     "cancelPaymentText": "টাকার হিসাব আগের মতো হবে। রসিদটি “বাতিল” লেখা অবস্থায় থেকে যাবে।",
@@ -890,5 +890,40 @@
     "NO_PHONE": "মোবাইল নম্বর নেই",
     "NOT_ALLOWED": "SMS নিতে চান না",
     "TOO_LATE": "আজকের সময় শেষ, ফোন করুন"
+  },
+  "reports": {
+    "title": "রিপোর্ট",
+    "description": "মাসের কাজ ও টাকার হিসাব, আর এখনকার অবস্থা।",
+    "lastMonth": "আগের মাসে {value}",
+    "hearingsDone": "শুনানি হয়েছে",
+    "casesAdded": "নতুন যোগ হওয়া মামলা",
+    "casesClosed": "শেষ হওয়া মামলা",
+    "received": "টাকা জমা",
+    "HELD": "হয়েছে",
+    "ADJOURNED": "মুলতবি",
+    "noResult": "ফল লেখা হয়নি",
+    "upcoming": "সামনে আছে",
+    "noHearings": "এই মাসে কোনো শুনানি নেই।",
+    "casesTitle": "মামলা ও মক্কেল",
+    "clientsAdded": "নতুন মক্কেল",
+    "addedHint": "যেদিন এখানে লেখা হয়েছে সেই তারিখ ধরে।",
+    "methodsTitle": "কীভাবে জমা হয়েছে",
+    "receiversTitle": "কে জমা নিয়েছেন",
+    "noMoney": "এই মাসে কোনো টাকা জমা হয়নি।",
+    "agreed": "নতুন ঠিক করা ফি",
+    "times": "{count, number} বার",
+    "nowTitle": "এখনকার অবস্থা",
+    "openCases": "চলমান মামলা",
+    "byCategory": "ধরন অনুযায়ী",
+    "byCourt": "আদালত অনুযায়ী",
+    "byPerson": "দায়িত্ব অনুযায়ী",
+    "nobody": "কেউ দায়িত্বে নেই",
+    "noCases": "কোনো চলমান মামলা নেই।",
+    "largestDues": "সবচেয়ে বেশি বাকি",
+    "nothing": "এই রিপোর্টের কোনো অংশ আপনার প্ল্যানে নেই।",
+    "printed": "{date} তারিখে তৈরি",
+    "hearingsTitle": "শুনানি",
+    "monthLabel": "মাস বদলান",
+    "thisMonth": "এই মাস"
   }
 }

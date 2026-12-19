@@ -2,7 +2,7 @@
 
 The web interface of LawFirmOSBD, practice management for Bangladeshi lawyers, chambers and small law firms. Built with Next.js, Tailwind CSS and next-intl. Bangla by default, with English.
 
-**Working now:** sign-up with an SMS code, login, password change, team invitations and roles, chamber settings, activity list, subscription page, clients, cases, the case diary with hearing dates and daily list, tasks, the calendar with appointments, documents (upload, open, archive), fees with part payments and printed receipts, an SMS to clients the day before a hearing, and the Super Admin panel at `/admin` (chambers, plans, feature switches, admin activity). The other menu items open a "being built" page.
+**Working now:** sign-up with an SMS code, login, password change, team invitations and roles, chamber settings, activity list, subscription page, clients, cases, the case diary with hearing dates and daily list, tasks, the calendar with appointments, documents (upload, open, archive), fees with part payments and printed receipts, an SMS to clients the day before a hearing, monthly reports, and the Super Admin panel at `/admin` (chambers, plans, feature switches, admin activity). The other menu items open a "being built" page.
 
 ## Run
 

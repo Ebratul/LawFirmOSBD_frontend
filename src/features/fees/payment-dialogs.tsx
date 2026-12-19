@@ -1,6 +1,6 @@
 'use client';
 
-import { HandCoins, Printer } from 'lucide-react';
+import { HandCoins } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -103,14 +103,5 @@ export function CancelPaymentButton({ paymentId }: { paymentId: string }) {
         </FormDialog>
       )}
     </>
-  );
-}
-
-export function PrintButton() {
-  const t = useTranslations('fees');
-  return (
-    <Button icon={Printer} onClick={() => window.print()}>
-      {t('print')}
-    </Button>
   );
 }

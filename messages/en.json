@@ -23,7 +23,8 @@
     "today": "Today",
     "choose": "Choose",
     "call": "Phone",
-    "no": "No"
+    "no": "No",
+    "print": "Print or PDF"
   },
   "nav": {
     "label": "Main menu",
@@ -838,7 +839,6 @@
     "dueAfter": "Due after this payment",
     "receivedBy": "Received by",
     "signature": "Signature",
-    "print": "Print or PDF",
     "back": "Fees and payments",
     "cancelPayment": "Cancel payment",
     "cancelPaymentText": "The totals go back to what they were. The receipt stays, marked as cancelled.",
@@ -890,5 +890,40 @@
     "NO_PHONE": "No mobile number",
     "NOT_ALLOWED": "Does not want SMS",
     "TOO_LATE": "Too late today, please call"
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Work and money of a month, and how things stand now.",
+    "lastMonth": "{value} the month before",
+    "hearingsDone": "Hearings done",
+    "casesAdded": "Cases added",
+    "casesClosed": "Cases finished",
+    "received": "Money received",
+    "HELD": "Held",
+    "ADJOURNED": "Adjourned",
+    "noResult": "No result written",
+    "upcoming": "Still to come",
+    "noHearings": "No hearings in this month.",
+    "casesTitle": "Cases and clients",
+    "clientsAdded": "New clients",
+    "addedHint": "By the day they were written here.",
+    "methodsTitle": "How it was paid",
+    "receiversTitle": "Who received it",
+    "noMoney": "No money was received in this month.",
+    "agreed": "New fees agreed",
+    "times": "{count, plural, one {# time} other {# times}}",
+    "nowTitle": "How things stand now",
+    "openCases": "Open cases",
+    "byCategory": "By kind",
+    "byCourt": "By court",
+    "byPerson": "By responsible person",
+    "nobody": "Nobody responsible",
+    "noCases": "There are no open cases.",
+    "largestDues": "Largest dues",
+    "nothing": "No part of this report is in your plan.",
+    "printed": "Made on {date}",
+    "hearingsTitle": "Hearings",
+    "monthLabel": "Change the month",
+    "thisMonth": "This month"
   }
 }

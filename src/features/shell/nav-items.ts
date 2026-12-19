@@ -20,7 +20,7 @@ export const SECTIONS = {
 export type Section = keyof typeof SECTIONS;
 
 /** Sections that are not built yet. */
-export const UPCOMING: readonly Section[] = ['reports', 'ai'];
+export const UPCOMING: readonly Section[] = ['ai'];
 
 type ItemKey =
   | Section
@@ -59,7 +59,7 @@ const APP_NAV: NavGroup[] = [
     items: [
       { ...section('fees', Wallet), permission: 'payment:receive' },
       { key: 'team', href: '/team', icon: UserCog },
-      section('reports', ChartColumn),
+      { ...section('reports', ChartColumn), permission: 'report:read' },
       section('ai', Sparkles),
     ],
   },

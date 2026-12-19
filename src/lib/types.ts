@@ -23,7 +23,8 @@ export type Permission =
   | 'fee:read'
   | 'fee:write'
   | 'sms:read'
-  | 'payment:receive';
+  | 'payment:receive'
+  | 'report:read';
 
 export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'GRACE' | 'EXPIRED';
 
@@ -422,4 +423,38 @@ export interface SmsMessage {
   createdAt: string;
   hearingDate: string;
   case: CaseSummary;
+}
+
+export interface MonthSummary {
+  /** "YYYY-MM" */
+  month: string;
+  /** Null when the firm does not have cases in its plan. */
+  work: {
+    /** Null when the firm does not have hearings in its plan. */
+    hearings: { held: number; adjourned: number; noResult: number; upcoming: number } | null;
+    casesAdded: number;
+    clientsAdded: number;
+    casesClosed: number;
+    outcomes: { outcome: (typeof CASE_OUTCOMES)[number]; count: number }[];
+  } | null;
+  /** Null for a person who does not keep the accounts. */
+  money: {
+    receivedPoisha: number;
+    agreedPoisha: number;
+    methods: { method: (typeof PAYMENT_METHODS)[number]; count: number; amountPoisha: number }[];
+    receivers: { person: Person; count: number; amountPoisha: number }[];
+  } | null;
+}
+
+export interface MonthReport {
+  current: MonthSummary;
+  previous: MonthSummary;
+}
+
+/** Open cases as they are now. A null person means that nobody is responsible. */
+export interface OpenCases {
+  total: number;
+  categories: { category: (typeof CASE_CATEGORIES)[number]; count: number }[];
+  courtLevels: { courtLevel: (typeof COURT_LEVELS)[number]; count: number }[];
+  responsible: { person: Person | null; count: number }[];
 }

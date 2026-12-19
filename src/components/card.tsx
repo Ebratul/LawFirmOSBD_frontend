@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function Card({ title, action, children }: { title?: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="min-w-0 rounded-card border border-line bg-white p-4 sm:p-6">
+    <section className="min-w-0 break-inside-avoid rounded-card border border-line bg-white p-4 sm:p-6 print:p-4">
       {title && (
         <div className="mb-4 flex min-h-8 flex-wrap items-center justify-between gap-x-4">
           <h2>{title}</h2>
