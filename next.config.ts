@@ -6,6 +6,8 @@ const apiUrl = process.env.API_URL ?? 'http://localhost:5000';
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
+  // For the Docker image: a small server with only the packages it uses.
+  output: process.env.STANDALONE ? 'standalone' : undefined,
   turbopack: {
     rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } },
   },
