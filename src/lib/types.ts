@@ -23,6 +23,10 @@ export type Permission =
   | 'fee:read'
   | 'fee:write'
   | 'sms:read'
+  | 'sms:send'
+  | 'template:write'
+  | 'note:read'
+  | 'note:write'
   | 'payment:receive'
   | 'report:read';
 
@@ -133,7 +137,13 @@ export type ActivityAction =
   | 'payment.received'
   | 'payment.cancelled'
   | 'reminders.on'
-  | 'reminders.off';
+  | 'reminders.off'
+  | 'sms.sent'
+  | 'template.saved'
+  | 'template.removed'
+  | 'note.added'
+  | 'note.updated'
+  | 'note.removed';
 
 export interface Activity {
   id: string;
@@ -237,7 +247,7 @@ export interface Client {
   phone: string | null;
   contactName: string | null;
   address: string | null;
-  /** The client gets an SMS the day before a hearing. */
+  /** Nothing is sent to this client without it. */
   smsAllowed: boolean;
   note: string | null;
   archivedAt: string | null;
@@ -275,7 +285,7 @@ export interface CaseRow extends CaseSummary {
 }
 
 export interface CaseDetail extends CaseRow {
-  client: { id: string; name: string; phone: string | null; contactName: string | null };
+  client: { id: string; name: string; phone: string | null; contactName: string | null; smsAllowed: boolean };
   lawSections: string | null;
   filedOn: string | null;
   note: string | null;
@@ -421,8 +431,32 @@ export interface SmsMessage {
   text: string;
   status: SmsStatus;
   createdAt: string;
-  hearingDate: string;
-  case: CaseSummary;
+  /** Null when a person sent it. */
+  hearingDate: string | null;
+  client: { id: string; name: string };
+  case: CaseSummary | null;
+  /** Null for a reminder, which goes by itself. */
+  sentBy: Person | null;
+}
+
+/** Ready text for an SMS, with open places such as {name}. See `src/lib/sms.ts`. */
+export interface SmsTemplate {
+  id: string;
+  title: string;
+  text: string;
+}
+
+export const NOTE_KINDS = ['CALL', 'MEETING', 'OTHER'] as const;
+
+/** What was said on the phone or in a meeting. */
+export interface ContactNote {
+  id: string;
+  kind: (typeof NOTE_KINDS)[number];
+  happenedOn: string;
+  text: string;
+  client: { id: string; name: string };
+  case: CaseSummary | null;
+  author: Person | null;
 }
 
 export interface MonthSummary {

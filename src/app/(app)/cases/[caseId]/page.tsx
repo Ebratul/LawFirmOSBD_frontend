@@ -14,6 +14,7 @@ import { Diary } from '@/features/cases/diary';
 import { DocumentsCard } from '@/features/documents/documents-card';
 import { FeesCard } from '@/features/fees/fees-card';
 import { SetDateButton } from '@/features/hearings/hearing-dialogs';
+import { ContactCard } from '@/features/notes/contact-card';
 import { lockedSection } from '@/features/shell/section-gate';
 import { CaseTasksCard } from '@/features/tasks/case-tasks-card';
 import { allows, apiGet, getMe } from '@/lib/api-server';
@@ -134,6 +135,10 @@ export default async function CasePage({ params, searchParams }: Props) {
               </div>
             )}
           </Card>
+          <ContactCard
+            client={data.client}
+            legalCase={{ id: data.id, case: data.number ? [data.number, data.year].filter(Boolean).join('/') : undefined, date: data.nextHearing?.date }}
+          />
           <FeesCard caseId={data.id} client={{ id: data.client.id, name: data.client.name }} />
           {!diary && <DocumentsCard caseId={data.id} />}
           <CaseTasksCard caseId={data.id} />

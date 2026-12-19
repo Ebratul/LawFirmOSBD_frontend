@@ -98,6 +98,18 @@ export function ActivityList({ items }: { items: Activity[] }) {
         return t('reminders_on');
       case 'reminders.off':
         return t('reminders_off');
+      case 'sms.sent':
+        return t('sms_sent');
+      case 'template.saved':
+        return t('template_saved');
+      case 'template.removed':
+        return t('template_removed');
+      case 'note.added':
+        return t('note_added');
+      case 'note.updated':
+        return t('note_updated');
+      case 'note.removed':
+        return t('note_removed');
     }
   }
 

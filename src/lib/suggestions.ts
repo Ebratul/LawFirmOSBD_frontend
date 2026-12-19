@@ -22,6 +22,13 @@ export const SUGGESTIONS = {
     ],
     fee: ['চুক্তি ফি', 'হাজিরা ফি', 'পরামর্শ ফি', 'কোর্ট ফি ও স্ট্যাম্প', 'নকল তোলার খরচ', 'যাতায়াত খরচ'],
     appointment: ['মক্কেলের সাথে পরামর্শ', 'দলিল দেখা', 'সাক্ষীর প্রস্তুতি', 'আপস আলোচনা', 'চেম্বারের সভা'],
+    /** To start a template from. Between the braces: see BLANKS in `sms.ts`. */
+    sms: [
+      { title: 'কাগজপত্র আনা', text: 'প্রিয় {নাম}, মামলা {মামলা}-এর কাজের জন্য দরকারি কাগজ নিয়ে চেম্বারে আসুন।' },
+      { title: 'পরের তারিখ', text: 'প্রিয় {নাম}, মামলা {মামলা}-এর পরের তারিখ {তারিখ}। সময়মতো আদালতে থাকবেন।' },
+      { title: 'চেম্বারে দেখা করা', text: 'প্রিয় {নাম}, মামলার বিষয়ে কথা বলতে চেম্বারে আসুন। আসার আগে ফোন করুন।' },
+      { title: 'ফি মনে করানো', text: 'প্রিয় {নাম}, আপনার বাকি ফি দ্রুত পরিশোধের অনুরোধ করছি।' },
+    ],
   },
   en: {
     caseType: [
@@ -47,5 +54,11 @@ export const SUGGESTIONS = {
     ],
     fee: ['Contract fee', 'Appearance fee', 'Consultation fee', 'Court fees and stamps', 'Certified copy costs', 'Travel costs'],
     appointment: ['Client consultation', 'Document review', 'Witness preparation', 'Settlement talks', 'Chamber meeting'],
+    sms: [
+      { title: 'Bring papers', text: 'Dear {name}, please bring the papers for case {case} to the chamber.' },
+      { title: 'Next date', text: 'Dear {name}, the next date of case {case} is {date}. Please be in court on time.' },
+      { title: 'Visit the chamber', text: 'Dear {name}, please visit the chamber to talk about your case. Call before you come.' },
+      { title: 'Fee reminder', text: 'Dear {name}, please pay your remaining fee soon.' },
+    ],
   },
 } as const;

@@ -164,7 +164,16 @@
     "FEE_BELOW_PAID": "More than this has already been received. If a payment is wrong, cancel it first.",
     "PAYMENT_NOT_FOUND": "Payment not found.",
     "PAYMENT_TOO_LARGE": "This is more than what is due. For an advance, add the fee first.",
-    "PAYMENT_ALREADY_SAVED": "This payment was already saved. Close the form and reload the page."
+    "PAYMENT_ALREADY_SAVED": "This payment was already saved. Close the form and reload the page.",
+    "SMS_FAILED": "The SMS was not sent. Check the number and try again, or call.",
+    "SMS_UNKNOWN": "The SMS may or may not have arrived. Sending again could deliver it twice, so it is better to call.",
+    "MESSAGE_ALREADY_SENT": "This SMS was already sent with another text. Close the form and reload the page.",
+    "CLIENT_HAS_NO_PHONE": "This client has no mobile number.",
+    "SMS_NOT_ALLOWED": "SMS to this client is turned off.",
+    "TEMPLATE_NOT_FOUND": "This template is gone. Reload the page.",
+    "TOO_MANY_TEMPLATES": "A chamber can keep 50 templates. Remove one first.",
+    "NOTE_NOT_FOUND": "This note is gone. Reload the page.",
+    "NOT_YOUR_NOTE": "Only the person who wrote this note can change it."
   },
   "dashboard": {
     "title": "Today's work",
@@ -275,7 +284,13 @@
     "payment_received": "received a payment, receipt {number}.",
     "payment_cancelled": "cancelled the payment of receipt {number}.",
     "reminders_on": "turned on hearing SMS to clients.",
-    "reminders_off": "turned off hearing SMS to clients."
+    "reminders_off": "turned off hearing SMS to clients.",
+    "sms_sent": "sent an SMS to a client.",
+    "template_saved": "saved an SMS template.",
+    "template_removed": "removed an SMS template.",
+    "note_added": "wrote a note of a talk with a client.",
+    "note_updated": "changed a note of a talk.",
+    "note_removed": "removed a note of a talk."
   },
   "upcoming": {
     "title": "This part is being built",
@@ -457,10 +472,10 @@
     "archive": "Archive",
     "archiveText": "{name} will leave the list. Nothing is deleted, and you can restore them later.",
     "restore": "Restore",
-    "smsAllowed": "Gets an SMS the day before a hearing",
-    "smsAllowedHint": "Untick this if other people see the phone.",
+    "smsAllowed": "SMS can be sent to this client",
+    "smsAllowedHint": "Sent the day before a hearing and when needed. Untick this if other people see the phone.",
     "sms": "SMS",
-    "smsRefused": "Hearing SMS is off"
+    "smsRefused": "SMS is off"
   },
   "cases": {
     "title": "Cases",
@@ -864,7 +879,7 @@
   },
   "reminders": {
     "title": "Communication",
-    "description": "Clients get an SMS by themselves the day before a hearing.",
+    "description": "SMS and talks with clients.",
     "switch": "Send hearing SMS to clients",
     "when": "Sent the day before, between 10 am and 9 pm.",
     "ownerOnly": "Only the head of chamber can turn this on or off.",
@@ -876,7 +891,7 @@
     "parts": "Phone companies count a long Bangla SMS as more than one. The one above counts as {count, number}.",
     "limitReached": "The SMS for this month are used up, or nearly. Call the remaining clients.",
     "smsLocked": "Your plan has no SMS, so nothing will be sent.",
-    "viewLabel": "SMS lists",
+    "viewLabel": "Parts of communication",
     "viewTomorrow": "Hearings tomorrow",
     "viewSent": "Sent SMS",
     "tomorrowEmpty": "There are no hearings tomorrow.",
@@ -889,7 +904,9 @@
     "OFF": "SMS is off",
     "NO_PHONE": "No mobile number",
     "NOT_ALLOWED": "Does not want SMS",
-    "TOO_LATE": "Too late today, please call"
+    "TOO_LATE": "Too late today, please call",
+    "viewNotes": "Notes of talks",
+    "viewTemplates": "Templates"
   },
   "reports": {
     "title": "Reports",
@@ -925,5 +942,53 @@
     "hearingsTitle": "Hearings",
     "monthLabel": "Change the month",
     "thisMonth": "This month"
+  },
+  "messages": {
+    "sendTitle": "SMS to the client",
+    "send": "Send SMS",
+    "template": "Template",
+    "text": "Text",
+    "textHint": "Fill in every place marked '{'...'}'.",
+    "badText": "Write at least 2 letters, and fill in the places in braces",
+    "preview": "What the client gets",
+    "parts": "Counts as {count, number} SMS.",
+    "automatic": "Automatic",
+    "templates": "SMS templates",
+    "templatesEmpty": "There are no templates yet.",
+    "starters": "Ready examples",
+    "use": "Use",
+    "useStarter": "Use the example {title}",
+    "addTemplate": "Add template",
+    "editTemplate": "Change template",
+    "editLabel": "Change {title}",
+    "templateTitle": "Name",
+    "badTitle": "Write at least 2 letters",
+    "badTemplate": "Write at least 2 letters. Only the three names below can be in braces",
+    "blanksHint": "The buttons below add a place for the client’s name, the case number and the next date.",
+    "insertLabel": "Add an open place",
+    "removeTemplate": "Remove template",
+    "removeTemplateText": "It leaves the list. SMS that were sent stay as they are."
+  },
+  "notes": {
+    "cardTitle": "Conversations and SMS",
+    "add": "Write a note",
+    "editTitle": "Change note",
+    "kind": "How you talked",
+    "CALL": "Phone",
+    "MEETING": "Meeting",
+    "OTHER": "Other",
+    "happenedOn": "When",
+    "badDate": "Choose today or an earlier day",
+    "text": "What was said",
+    "textHint": "Lawyers, juniors and clerks of the chamber can read this.",
+    "badText": "Write at least 2 letters",
+    "empty": "There are no notes yet.",
+    "more": "See all notes",
+    "lastSms": "Latest SMS",
+    "remove": "Remove note",
+    "removeText": "The note will not be shown anywhere again.",
+    "search": "Text of the note, client or mobile",
+    "listEmpty": "There are no notes yet. Write one on the page of a client or case.",
+    "noMatch": "No note matches this search."
   }
 }
